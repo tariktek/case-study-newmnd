@@ -7,7 +7,17 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from .models import FORCE_MAJEURE, NON_QUALIFYING, Assessment, Cause, Event, RuleVersion, Status
+from .models import (
+    FORCE_MAJEURE,
+    NON_QUALIFYING,
+    Assessment,
+    Cause,
+    Condition,
+    ConditionState,
+    Event,
+    RuleVersion,
+    Status,
+)
 
 NOTICE_DAYS = 20
 AMENDMENT_DATE = date(2025, 9, 1)
@@ -151,3 +161,42 @@ def assess(event: Event, *, as_of: date, tender_date: date | None) -> Assessment
     return result(
         10, Status.NOTICE_EXPIRED, "Yazılı bildirim bulunamadı ve bildirim süresi doldu.", ["7", "8"]
     )
+
+
+def conditions(event: Event, assessment: Assessment) -> list[Condition]:
+    """Checklist for the reviewer: what the folder contains and what only a human can judge."""
+    if assessment.status is Status.NOT_QUALIFYING:
+        return []
+    human = ConditionState.HUMAN
+    judged = [
+        Condition(label="Yüklenicinin kusuru yok", state=human, detail="İnsan değerlendirmesi gerekir."),
+        Condition(label="Olay işi engelliyor", state=human, detail="İnsan değerlendirmesi gerekir."),
+        Condition(label="Yüklenici engeli gideremiyor", state=human, detail="İnsan değerlendirmesi gerekir."),
+    ]
+    if event.cause is Cause.ADMINISTRATION:
+        return judged
+
+    if assessment.status is Status.NOTICE_GIVEN:
+        notice = Condition(
+            label="Süresinde yazılı bildirim", state=ConditionState.FOUND, detail="Klasörde bulundu."
+        )
+    elif event.notices:
+        notice = Condition(
+            label="Süresinde yazılı bildirim", state=human, detail="Bildirim var, süresi kontrol edilmeli."
+        )
+    else:
+        notice = Condition(
+            label="Süresinde yazılı bildirim",
+            state=ConditionState.MISSING,
+            detail="İdareye yazılmış bildirim bulunamadı.",
+        )
+    if event.official_documents:
+        names = ", ".join(dict.fromkeys(e.doc_id for e in event.official_documents))
+        official = Condition(label="Yetkili merci belgesi", state=ConditionState.FOUND, detail=names)
+    else:
+        official = Condition(
+            label="Yetkili merci belgesi",
+            state=ConditionState.MISSING,
+            detail="Klasörde bulunamadı, temin edilmeli.",
+        )
+    return [notice, official, *judged]

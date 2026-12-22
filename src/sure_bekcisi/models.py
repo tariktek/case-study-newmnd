@@ -73,6 +73,7 @@ class Event(Strict):
     evidence: list[Evidence] = []
     official_documents: list[Evidence] = []
     notices: list[Notice] = []
+    notes: list[str] = []
 
 
 class Assessment(Strict):
@@ -90,3 +91,17 @@ class Assessment(Strict):
     basis: list[str] = []
     reason: str
     warnings: list[str] = []
+
+
+class ConditionState(StrEnum):
+    FOUND = "found"
+    MISSING = "missing"
+    HUMAN = "human"
+
+
+class Condition(Strict):
+    """One requirement of article 29/3. The agent never decides whether the right exists."""
+
+    label: str
+    state: ConditionState
+    detail: str
