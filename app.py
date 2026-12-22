@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from sure_bekcisi.draft import render_draft
 from sure_bekcisi.ingest import Document, read_folder
 from sure_bekcisi.models import Assessment, Condition, ConditionState, Event, Evidence, Status
-from sure_bekcisi.pipeline import RunRecord, assess_run, is_draftable
+from sure_bekcisi.pipeline import RunRecord, assess_run, is_draftable, is_urgent
 from sure_bekcisi.rules import conditions, fmt
 from sure_bekcisi.store import Decision, append_decision, read_decisions, record_spend, spent_usd
 from sure_bekcisi.verify import find_quote
@@ -41,6 +41,7 @@ NO_DEADLINE = {
     Status.NOTICE_NOT_REQUIRED: "Süre talebini yine de takip edin",
     Status.NOT_QUALIFYING: "Bildirim süresi işlemiyor",
 }
+NO_DATE = {Status.NEEDS_REVIEW: "Hesaplanamadı"}
 ICONS = {ConditionState.FOUND: "✅", ConditionState.MISSING: "❌", ConditionState.HUMAN: "👤"}
 
 
@@ -94,7 +95,7 @@ def show_draft(event: Event, a: Assessment, record: RunRecord) -> None:
     narrative = record.narratives[event.id]
     if not narrative.from_model:
         st.warning(f"Model metni kullanılmadı, yerine kaynak alıntılar kondu. {narrative.problem or ''}")
-    key = f"{event.id}-{a.as_of}"
+    key = f"{event.id}-{a.as_of}-{record.created_at.isoformat()}"  # a new run needs a new draft
     text = st.text_area(
         "Taslağı düzenleyin", render_draft(event, a, narrative.body), height=460, key=f"draft-{key}"
     )
@@ -135,7 +136,7 @@ def show_event(event: Event, a: Assessment, record: RunRecord, documents: dict[s
     starts = ", ".join(map(fmt, event.start_candidates)) or "Belgede yok"
     values = [
         ("Olay başlangıcı", starts),
-        ("Son bildirim günü", fmt(a.deadline) if a.deadline else "Yok"),
+        ("Son bildirim günü", fmt(a.deadline) if a.deadline else NO_DATE.get(a.status, "Yok")),
         ("Durum" if a.days_left is None else "Kalan süre", days_text(a)),
     ]
     for cell, (name, value) in zip(cells, values, strict=True):
@@ -153,9 +154,9 @@ def show_event(event: Event, a: Assessment, record: RunRecord, documents: dict[s
     source, checks = st.columns([3, 2])
     with source:
         st.markdown("**Kaynak cümleler**")
-        for tab, e in zip(
-            st.tabs([f"Kaynak {i}" for i in range(1, len(event.evidence) + 1)]), event.evidence, strict=True
-        ):
+        notices = [n.evidence for n in event.notices if n.evidence]
+        names = [f"Kaynak {i}" for i in range(1, len(event.evidence) + 1)] + ["Bildirim"] * len(notices)
+        for tab, e in zip(st.tabs(names), event.evidence + notices, strict=True):
             with tab:
                 show_source(e, documents)
     with checks:
@@ -163,6 +164,22 @@ def show_event(event: Event, a: Assessment, record: RunRecord, documents: dict[s
         if items:
             show_conditions(items)
     show_draft(event, a, record)
+
+
+def show_trace(record: RunRecord) -> None:
+    with st.expander("İz kaydı"):
+        for t in record.trace:
+            st.markdown(f"- `{t.step}` {t.detail}")
+        for issue in record.verified.issues:
+            st.markdown(f"- `verify` {issue}")
+        # Plain text on purpose: st.dataframe loads pandas and delays the first screen by seconds.
+        for c in record.calls:
+            cost = "maliyet bilinmiyor" if c.cost_usd is None else f"{c.cost_usd:.3f} USD"
+            st.markdown(
+                f"- `{c.step}` {c.model}, prompt `{c.prompt_version}`, {c.input_tokens} girdi ve "
+                f"{c.output_tokens} çıktı token, {cost}, {c.seconds} sn"
+                + ("" if c.ok else f". Hata: {c.error}")
+            )
 
 
 def live_run() -> None:
@@ -218,18 +235,26 @@ def main() -> None:
         st.warning(warning)
 
     pairs = assess_run(record, as_of)
+    if record.verified.rejected:
+        titles = ", ".join(r.title for r in record.verified.rejected)
+        st.error(f"Belgede doğrulanamadığı için reddedilen olaylar var, elle kontrol edin: {titles}.")
     if not pairs:
-        st.info("Belgelerde olay bulunamadı.")
+        if not record.verified.rejected:
+            st.info("Belgelerde olay bulunamadı.")
+        show_trace(record)
         return
-    urgent = [p for p in pairs if p[1].status in (Status.NOTICE_OPEN, Status.CONTINUING)]
+    urgent = [(e, a) for e, a in pairs if is_urgent(a)]
     if urgent:
-        event, a = urgent[0]
-        when = (
-            f"Son gün {fmt(a.deadline)}, {days_text(a).lower()}."
-            if a.status is Status.NOTICE_OPEN
-            else a.reason
-        )
-        st.error(f"**Bildirilmemiş olay: {event.title}.** {when}")
+        lines = []
+        for e, a in urgent:
+            when = (
+                a.reason
+                if a.status is Status.CONTINUING
+                else f"Son gün {fmt(a.deadline)}, {days_text(a).lower()}."
+            )
+            check = " Tarihler kontrol edilmeli." if a.status is Status.NEEDS_REVIEW else ""
+            lines.append(f"**Bildirilmemiş olay: {e.title}.** {when}{check}")
+        st.error("\n\n".join(lines))
 
     listing, detail = st.columns([1, 2], gap="large")
     with listing:
@@ -243,10 +268,6 @@ def main() -> None:
             label_visibility="collapsed",
             key="event",  # keeps the selection when a new day changes the order
         )
-        if record.verified.rejected:
-            st.markdown("**Reddedilen iddialar**")
-            for r in record.verified.rejected:
-                st.caption(f"{r.title}: {r.reason}")
     with detail:
         show_event(*by_id[chosen], record, documents)
 
@@ -259,19 +280,7 @@ def main() -> None:
             verb = "onaylandı" if d.action == "approved" else "reddedildi"
             st.caption(f"{d.decided_at:%d.%m %H:%M}: {d.event_title}, {verb} ({d.reviewer})")
 
-    with st.expander("İz kaydı"):
-        for t in record.trace:
-            st.markdown(f"- `{t.step}` {t.detail}")
-        for issue in record.verified.issues:
-            st.markdown(f"- `verify` {issue}")
-        # Plain text on purpose: st.dataframe loads pandas and delays the first screen by seconds.
-        for c in record.calls:
-            cost = "maliyet bilinmiyor" if c.cost_usd is None else f"{c.cost_usd:.3f} USD"
-            st.markdown(
-                f"- `{c.step}` {c.model}, prompt `{c.prompt_version}`, {c.input_tokens} girdi ve "
-                f"{c.output_tokens} çıktı token, {cost}, {c.seconds} sn"
-                + ("" if c.ok else f". Hata: {c.error}")
-            )
+    show_trace(record)
 
 
 main()

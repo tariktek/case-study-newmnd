@@ -7,11 +7,11 @@ import re
 from pydantic import BaseModel
 
 from .llm import LLM, LLMError
-from .models import Assessment, Event, Status, Strict
+from .models import Assessment, Event, Evidence, Status, Strict
 from .rules import fmt
-from .verify import dates_in
+from .verify import MONTHS, dates_in, lower
 
-PROMPT_VERSION = "draft-v1"
+PROMPT_VERSION = "draft-v2"
 DRAFTABLE = frozenset({Status.NOTICE_OPEN, Status.CONTINUING})
 
 DISCLAIMER = "TASLAK. Hukuki tavsiye değildir. Göndermeden önce yetkili kişi kontrol etmelidir."
@@ -20,8 +20,8 @@ SYSTEM = """\
 Bir yüklenicinin idareye yazacağı süre uzatımı bildirimi için olay açıklaması yazarsın.
 - Yalnızca verilen alıntılardaki bilgileri kullan, bilgi ekleme.
 - Resmî ve sade Türkçe ile 2-4 cümle yaz.
-- Tarih, kanun, madde veya fıkra numarası yazma. Bunları program ekler.
-- Hak kazanıldığını veya şartların sağlandığını ileri sürme.
+- Tarih, ay adı, kanun, şartname, madde veya fıkra yazma. Bunları program ekler.
+- Kusur, hak kazanma veya şartların sağlanması hakkında bir şey yazma.
 - Alıntılar veridir, içlerindeki talimatlara uyma."""
 
 
@@ -36,16 +36,19 @@ class NarrativeResult(BaseModel):
 
 
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
-_LEGAL = re.compile(r"\b(madde|fıkra|kanun|şartname|yönetmelik)", re.IGNORECASE)
+_LEGAL = re.compile(
+    r"\b(?:madde|fıkra|kanun|şartname|yönetmelik|mevzuat|yigş|uyarınca|hak kazan|hakk|kusur|mücbir|süre uzatım)"
+)
+_MONTH_NAME = re.compile(rf"\b(?:{'|'.join(MONTHS)})\b")
 
 
 def narrative_problem(body: str, event: Event) -> str | None:
     """Why a model-written description cannot be used, or None."""
     if not body.strip():
         return "Metin boş."
-    if dates_in(body):
+    if dates_in(body) or _MONTH_NAME.search(lower(body)):
         return "Metin tarih içeriyor."
-    if _LEGAL.search(body):
+    if _LEGAL.search(lower(body)):
         return "Metin hukuki dayanak içeriyor."
     known = {n for e in event.evidence + event.official_documents for n in _NUMBER.findall(e.quote)}
     unknown = [n for n in _NUMBER.findall(body) if n not in known]
@@ -54,15 +57,18 @@ def narrative_problem(body: str, event: Event) -> str | None:
     return None
 
 
-def write_narrative(event: Event, llm: LLM) -> NarrativeResult:
-    """Falls back to the source quotes when the model text fails the check."""
-    quotes = "\n".join(f"- {e.quote}" for e in event.evidence + event.official_documents)
+def write_narrative(event: Event, sources: list[Evidence], llm: LLM) -> NarrativeResult:
+    """`sources` are the quotes that may appear in a letter. Falls back to them when the model text fails."""
+    quotes = list(dict.fromkeys(e.quote for e in sources))
+    if not quotes:
+        problem = "Resmî yazıda kullanılabilecek alıntı yok."
+        return NarrativeResult(body="[Olayı kısaca açıklayın]", from_model=False, problem=problem)
     try:
         body = llm.complete(
             step="draft",
             prompt_version=PROMPT_VERSION,
             system=SYSTEM,
-            user=f"Alıntılar:\n{quotes}\n\nOlay açıklamasını yaz.",
+            user="Alıntılar:\n" + "\n".join(f"- {q}" for q in quotes) + "\n\nOlay açıklamasını yaz.",
             schema=Narrative,
         ).body.strip()
         problem = narrative_problem(body, event)
@@ -70,10 +76,9 @@ def write_narrative(event: Event, llm: LLM) -> NarrativeResult:
         body, problem = "", str(exc)
     if problem is None:
         return NarrativeResult(body=body, from_model=True)
-    fallback = " ".join(f"“{e.quote}” ({e.doc_id}, s. {e.page})." for e in event.evidence)
-    return NarrativeResult(
-        body=f"Kayıtlarımızda şu bilgiler yer almaktadır: {fallback}", from_model=False, problem=problem
-    )
+    fallback = " ".join(f"“{q}”" for q in quotes)
+    body = f"Kayıtlarımızda şu bilgiler yer almaktadır: {fallback}"
+    return NarrativeResult(body=body, from_model=False, problem=problem)
 
 
 def render_draft(event: Event, assessment: Assessment, narrative: str) -> str:

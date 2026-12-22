@@ -71,6 +71,7 @@ def agent_runs(number: int, documents: list[Document], days: list[date], now: da
                 title=e.title,
                 cause=e.cause,
                 start_dates=e.start_candidates,
+                end_dates=e.end_candidates,
                 status=a.status,
                 deadline=a.deadline,
                 days_left=a.days_left,
@@ -165,6 +166,7 @@ def render_report(saved: SavedRuns, expected: dict, documents: list[Document], a
             "%90 ve üzeri",
             lambda v: ratio([(s.dates_correct, s.expected) for _, s in v]),
         ),
+        row("Bitiş tarihi doğruluğu", "-", lambda v: ratio([(s.ends_correct, s.ends) for _, s in v])),
         row("Durum doğruluğu", "-", lambda v: ratio([(s.status_correct, s.expected) for _, s in v])),
         row(
             "Son gün ve kalan gün doğruluğu",
@@ -228,13 +230,13 @@ def render_report(saved: SavedRuns, expected: dict, documents: list[Document], a
         "",
         "## Hatalar",
         "",
-        "Sınır günlerinde yalnızca selle ilgili hatalar listelenir, diğerleri ana günle aynıdır.",
+        "Ajan sınır günlerinde aynı çıkarımı kullandığı için o günlerde yalnızca selle ilgili hataları listelenir. Tek prompt'un bütün hataları listelenir.",
         "",
     ]
     found = False
     for r, s in scored:
         errors = s.errors
-        if r.as_of.isoformat() != main_day:
+        if r.as_of.isoformat() != main_day and r.system == AGENT:
             errors = [e for e in errors if "(sel)" in e or "Karaçay" in e]
         for error in ([f"ÇALIŞTIRMA: {r.failure}"] if r.failure else []) + errors:
             found = True

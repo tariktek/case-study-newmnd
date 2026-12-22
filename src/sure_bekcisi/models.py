@@ -74,6 +74,8 @@ class Event(Strict):
     official_documents: list[Evidence] = []
     notices: list[Notice] = []
     notes: list[str] = []
+    # Reasons the dates cannot be trusted. Any entry forces a human review.
+    doubts: list[str] = []
 
 
 class Assessment(Strict):

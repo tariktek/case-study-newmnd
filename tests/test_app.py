@@ -87,3 +87,27 @@ def test_recorded_run_is_a_real_verified_run_of_these_documents():
     record = recorded()
     assert record.synthetic and record.calls
     assert verify(record.extraction, read_folder(ROOT / "data" / "project")[0]) == record.verified
+
+
+def test_rejected_claims_are_shown_even_when_no_event_survives(app):
+    record = recorded()
+    broken = record.extraction.model_copy(deep=True)
+    for event in broken.events:
+        for m in event.mentions:
+            m.quote += " uydurma"
+    record.verified = verify(broken, read_folder(ROOT / "data" / "project")[0])
+    app.session_state["record"] = record
+    app.run()
+    assert not app.exception
+    assert "elle kontrol edin" in app.error[0].value
+    assert not any("olay bulunamadı" in i.value for i in app.info)
+
+
+def test_a_new_run_replaces_the_old_draft(app):
+    app.run()
+    app.text_area[0].set_value("Eski taslak").run()
+    record = recorded()
+    record.created_at = record.created_at.replace(year=2027)
+    app.session_state["record"] = record
+    app.run()
+    assert "Eski taslak" not in app.text_area[0].value

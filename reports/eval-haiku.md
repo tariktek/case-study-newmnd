@@ -2,9 +2,9 @@
 
 Sentetik veri: 12 belge, 4 etiketli olay, 1 zararsız ek olay. Bu örnek istatistiksel kanıt değildir.
 
-- Tarih: 22.12.2026 14:01
+- Tarih: 22.12.2026 14:17
 - Model: `claude-haiku-5-5`, effort `medium`, sağlayıcı `claude-cli`
-- Prompt sürümleri: `baseline-v1`, `extract-v2`
+- Prompt sürümleri: `baseline-v2`, `extract-v2`
 - Tekrar: Ajan 3, Tek prompt 3
 - Komut: `uv run python -m evals.run`
 
@@ -18,14 +18,15 @@ Sayılar tüm tekrarların toplamıdır. Aralıklar en düşük ve en yüksek te
 | Kaçırılan olay, tekrar başına | 0 | 0 | 0 |
 | Yanlış alarm, tekrar başına | en fazla 1 | 0 | 0 |
 | Olay tarihi doğruluğu | %90 ve üzeri | 12/12 (%100) | 12/12 (%100) |
+| Bitiş tarihi doğruluğu | - | 6/6 (%100) | 6/6 (%100) |
 | Durum doğruluğu | - | 12/12 (%100) | 12/12 (%100) |
 | Son gün ve kalan gün doğruluğu | - | 12/12 (%100) | 12/12 (%100) |
-| Gösterilen alıntı belgede var | %100 | 37/37 (%100) | 41/41 (%100) |
+| Gösterilen alıntı belgede var | %100 | 36/36 (%100) | 44/44 (%100) |
 | Belirsiz olayı insana devretme | %100 | 3/3 (%100) | 3/3 (%100) |
-| Süre, saniye | ölç | 41,5 - 53,7 | 24,9 - 25,6 |
-| Maliyet, USD (liste fiyatı) | ölç | 0,006 - 0,008 | 0,003 - 0,003 |
-| Girdi token | ölç | 8127 - 8129 | 6869 - 6872 |
-| Çıktı token | ölç | 9814 - 13467 | 5491 - 6479 |
+| Süre, saniye | ölç | 51,1 - 59,0 | 23,9 - 26,7 |
+| Maliyet, USD (liste fiyatı) | ölç | 0,006 - 0,008 | 0,003 - 0,004 |
+| Girdi token | ölç | 8128 | 6972 - 6973 |
+| Çıktı token | ölç | 12422 - 14920 | 5911 - 6002 |
 
 Ajan süresi ve maliyeti yalnızca olay çıkarma adımıdır, taslak yazımı dahil değildir. Ajanın gösterilmeden reddettiği alıntı sayısı: 0. Reddedilenler gösterilmediği için ajanın alıntı oranı tasarım gereği %100'dür.
 
@@ -48,6 +49,6 @@ Son gün 23.03.2026. Ajan her gün için aynı çıkarımı kullanır, yeni mode
 
 ## Hatalar
 
-Sınır günlerinde yalnızca selle ilgili hatalar listelenir, diğerleri ana günle aynıdır.
+Ajan sınır günlerinde aynı çıkarımı kullandığı için o günlerde yalnızca selle ilgili hataları listelenir. Tek prompt'un bütün hataları listelenir.
 
 Hiçbir tekrarda etiketten sapma yok.

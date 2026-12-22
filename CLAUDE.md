@@ -67,11 +67,16 @@ src/sure_bekcisi/
   rules.py      # saf fonksiyonlar, LLM ve I/O yok
   draft.py      # bildirim taslağı
   pipeline.py   # adımları bağlar, iz kaydı tutar
+  store.py      # kararlar ve harcama kaydı
 app.py          # Streamlit ekranı
 data/legal/     # şartname metni ve kaynağı
 data/project/   # sentetik proje klasörü
+data/project_expected.json  # klasörün etiketleri, ajana verilmez
+data/recorded/  # demoda gösterilen kayıtlı çalıştırma
 data/cases/     # etiketli test vakaları (JSON)
 evals/run.py    # ölçüm ve rapor
+reports/        # ölçüm raporları, eski sürümler history/ altında
+scripts/        # sentetik belge üretimi ve demo kaydı
 tests/
 ```
 
@@ -87,8 +92,6 @@ tests/
 - Kod ve değişken adları İngilizce, ekran ve taslaklar Türkçe.
 
 ## Komutlar
-
-Bu komutlar 0. aşamada kurulacak:
 
 ```bash
 uv sync

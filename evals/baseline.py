@@ -9,7 +9,7 @@ from sure_bekcisi.ingest import Document
 from sure_bekcisi.llm import LLM
 from sure_bekcisi.models import Cause, Status, Strict
 
-PROMPT_VERSION = "baseline-v1"
+PROMPT_VERSION = "baseline-v2"
 
 # The baseline gets the same rules as rules.py, so the comparison is about the method, not missing knowledge.
 SYSTEM = """\
@@ -38,6 +38,7 @@ status, ilk eşleşen satırdır. start başlangıç, end bitiş, as_of değerle
 
 Alanlar
 - start_dates: olayın belgelerde yazan başlangıç tarihi. Belgeler farklı tarih veriyorsa hepsi. Belgede açık tarih yoksa boş, tahmin etme.
+- end_dates: olayın kendisinin bittiği tarih, aynı kurallarla. Sürüyorsa veya yazmıyorsa boş.
 - deadline: start + 20 gün. days_left: deadline - as_of. NOTICE_NOT_REQUIRED, NOT_QUALIFYING veya tarih yoksa null.
 - evidence: olayın geçtiği her belgeden harfi harfine kopyalanmış, kesintisiz alıntı. doc_id ve page etiketteki gibidir."""
 
@@ -46,6 +47,7 @@ class BaselineEvent(Strict):
     title: str
     cause: Cause
     start_dates: list[date]
+    end_dates: list[date]
     status: Status
     deadline: date | None
     days_left: int | None

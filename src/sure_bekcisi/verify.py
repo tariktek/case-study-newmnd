@@ -8,9 +8,10 @@ from datetime import date
 
 from pydantic import BaseModel
 
-from .extract import DateClaim, Extraction, Mention, NoticeClaim
+from .extract import DateClaim, EventClaim, Extraction, Mention, NoticeClaim
 from .ingest import Document
-from .models import Event, Evidence, Notice
+from .models import Cause, Event, Evidence, Notice
+from .rules import fmt
 
 MIN_QUOTE_WORDS = 3
 
@@ -18,7 +19,7 @@ _SAME = str.maketrans(
     {"’": "'", "‘": "'", "`": "'", "“": '"', "”": '"', "„": '"', "–": "-", "—": "-", "−": "-"}
 )
 _INVISIBLE = {"\u00ad", "\u200b", "\u200c", "\u200d", "\ufeff"}
-_MONTHS = [
+MONTHS = [
     "ocak",
     "şubat",
     "mart",
@@ -32,11 +33,36 @@ _MONTHS = [
     "kasım",
     "aralık",
 ]
-_NUMERIC = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)")
+_MONTH = "|".join(MONTHS)
+_TO = r"\s*(?:-|ile|ila|ilâ)\s*"
+_NUMERIC = re.compile(r"(?<!\d)(\d{1,2})[./-]\s?(\d{1,2})[./-]\s?(\d{4})(?!\d)")
 _ISO = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
-_WRITTEN = re.compile(rf"(?<!\d)(\d{{1,2}})\s+({'|'.join(_MONTHS)})\s+(\d{{4}})(?!\d)")
+_WRITTEN = re.compile(rf"(?<!\d)(\d{{1,2}})\s+({_MONTH})\s+(\d{{4}})(?!\d)")
+_NUMERIC_RANGE = re.compile(
+    rf"(?<![\d./-])(\d{{1,2}})(?:[./](\d{{1,2}})(?:[./](\d{{4}}))?)?\.?{_TO}(\d{{1,2}})[./](\d{{1,2}})[./](\d{{4}})(?!\d)"
+)
+_WRITTEN_RANGE = re.compile(
+    rf"(?<!\d)(\d{{1,2}})(?:\s+({_MONTH})(?:\s+(\d{{4}}))?)?{_TO}(\d{{1,2}})\s+({_MONTH})\s+(\d{{4}})(?!\d)"
+)
+_DATE = rf"\d{{1,2}}[./-]\d{{1,2}}[./-]\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}\s+(?:{_MONTH})\s+\d{{4}}"
+_DOCUMENT_DATE = re.compile(
+    rf"(?:^|\|)[ \t]*(rapor tarihi|tarih)[ \t]*(?:[:|][\s|]*|[ \t]+|\n[ \t]*)({_DATE})", re.MULTILINE
+)
+_EMAIL = re.compile(r"^[ \t]*(?:kimden|from)[ \t]*:", re.MULTILINE)
+# The sentence itself says the event happened before the day of writing.
+_RELATIVE = re.compile(r"\b(?:dün\w*|evvelki|evvelsi|önceki|geçen|geçtiğimiz)\b")
 
-_DOCUMENT_DATE = re.compile(r"^\s*(?:rapor tarihi|tarih)\s*:(.*)$", re.IGNORECASE | re.MULTILINE)
+CAUSE_TITLES = {
+    Cause.NATURAL_DISASTER: "Doğal afet",
+    Cause.LAWFUL_STRIKE: "Kanuni grev",
+    Cause.EPIDEMIC: "Genel salgın",
+    Cause.MOBILIZATION: "Seferberlik",
+    Cause.KIK_DECLARED: "KİK tarafından belirlenen hal",
+    Cause.ADMINISTRATION: "İdare kaynaklı gecikme",
+    Cause.ORDINARY_WEATHER: "Hava koşulu",
+    Cause.NOT_LISTED: "Diğer gecikme",
+    Cause.UNCLEAR: "Sebebi belirsiz olay",
+}
 
 
 class Rejection(BaseModel):
@@ -71,50 +97,90 @@ def _normalize(text: str) -> tuple[str, list[int]]:
     return "".join(chars), index
 
 
-def find_quote(text: str, quote: str) -> tuple[int, int] | None:
-    """Span of the quote in `text`. Tolerates whitespace and Unicode variants, never a different word."""
-    needle = _normalize(unicodedata.normalize("NFC", quote))[0].strip()
-    if not needle:
-        return None
-    haystack, index = _normalize(text)
+def lower(text: str) -> str:
+    """Turkish lower case. Line breaks are kept."""
+    return unicodedata.normalize("NFKC", text).translate(_SAME).replace("İ", "i").replace("I", "ı").lower()
+
+
+def _find(haystack: str, index: list[int], needle: str) -> tuple[int, int] | None:
     at = haystack.find(needle)
     while at != -1:
         stop = at + len(needle)
-        cut_left = at > 0 and haystack[at - 1].isalnum() and needle[0].isalnum()
-        cut_right = stop < len(haystack) and haystack[stop].isalnum() and needle[-1].isalnum()
+        before, after = haystack[max(0, at - 2) : at], haystack[stop : stop + 2]
+        cut_left = before[-1:].isalnum() and needle[0].isalnum()
+        cut_right = after[:1].isalnum() and needle[-1].isalnum()
+        # "4 mm" must not match inside "112,4 mm".
+        cut_left |= needle[0].isdigit() and len(before) == 2 and before[0].isdigit() and before[1] in ".,"
+        cut_right |= needle[-1].isdigit() and len(after) == 2 and after[1].isdigit() and after[0] in ".,"
         if not cut_left and not cut_right:
             return index[at], index[stop - 1] + 1
         at = haystack.find(needle, at + 1)
     return None
 
 
-def dates_in(text: str) -> set[date]:
-    """Full dates written in the text. Relative or partial dates are ignored on purpose."""
-    lowered = _normalize(text)[0].replace("İ", "i").replace("I", "ı").lower()
-    parts = [(y, m, d) for d, m, y in _NUMERIC.findall(lowered)]
-    parts += _ISO.findall(lowered)
-    parts += [(y, _MONTHS.index(m) + 1, d) for d, m, y in _WRITTEN.findall(lowered)]
-    found = set()
-    for y, m, d in parts:
-        try:
-            found.add(date(int(y), int(m), int(d)))
-        except ValueError:
-            continue
+def find_quote(text: str, quote: str) -> tuple[int, int] | None:
+    """Span of the quote in `text`. Tolerates whitespace and Unicode variants, never a different word."""
+    needle = _normalize(unicodedata.normalize("NFC", quote))[0].strip()
+    if not needle:
+        return None
+    haystack, index = _normalize(text)
+    hit = _find(haystack, index, needle)
+    if hit is None and "- " in haystack:
+        # A PDF may split a word at the end of a line: "çu-" + "kuru".
+        joins = {k for m in re.finditer(r"(?<=\w)- (?=\w)", haystack) for k in (m.start(), m.start() + 1)}
+        kept = [k for k in range(len(haystack)) if k not in joins]
+        hit = _find("".join(haystack[k] for k in kept), [index[k] for k in kept], needle)
+    return hit
+
+
+def _date(year: str, month: str, day: str) -> date | None:
+    try:
+        return date(int(year), MONTHS.index(month) + 1 if month in MONTHS else int(month), int(day))
+    except ValueError:
+        return None
+
+
+def ranges_in(text: str) -> list[tuple[date, date]]:
+    """Date ranges such as 01-03.03.2026 or 1-3 Mart 2026."""
+    lowered = lower(text)
+    found = []
+    for d1, m1, y1, d2, m2, y2 in _NUMERIC_RANGE.findall(lowered) + _WRITTEN_RANGE.findall(lowered):
+        first, last = _date(y1 or y2, m1 or m2, d1), _date(y2, m2, d2)
+        if first and last and first < last:
+            found.append((first, last))
     return found
 
 
-def document_date(document: Document) -> date | None:
-    """The day the document was written, from its own date line."""
-    for line in _DOCUMENT_DATE.findall(document.pages[0] if document.pages else ""):
-        found = dates_in(line)
-        if len(found) == 1:
-            return found.pop()
-    return None
+def dates_in(text: str) -> set[date]:
+    """Full dates written in the text. Relative or partial dates are ignored on purpose."""
+    lowered = lower(text)
+    parts = [(y, m, d) for d, m, y in _NUMERIC.findall(lowered) + _WRITTEN.findall(lowered)]
+    parts += _ISO.findall(lowered)
+    return {d for p in parts if (d := _date(*p))} | {d for r in ranges_in(text) for d in r}
+
+
+def is_email(document: Document) -> bool:
+    return bool(document.pages) and bool(_EMAIL.search(lower(document.pages[0])))
+
+
+def document_date(document: Document) -> tuple[date, bool] | None:
+    """The day the document was written, from its own date line, and whether it is a site report."""
+    text = lower(document.pages[0]) if document.pages else ""
+    match = _DOCUMENT_DATE.search(text)
+    if match is None:
+        return None
+    [written] = dates_in(match[2]) or [None]
+    if written is None:
+        return None
+    heading = " ".join([line for line in text.splitlines() if line.strip()][:5])
+    report = match[1] == "rapor tarihi" or (not is_email(document) and "rapor" in heading)
+    return written, report
 
 
 class _Checker:
     def __init__(self, documents: list[Document]):
         self.documents = {d.doc_id: d for d in documents}
+        self.written = {d.doc_id: document_date(d) for d in documents}
         self.result = VerifiedFolder()
 
     def locate(
@@ -140,43 +206,67 @@ class _Checker:
         self.result.issues.append(f"{doc_id}, s. {page}: {problem}: “{quote[:120]}”")
         return None
 
-    def check_date(self, doc_id: str, claim: DateClaim | None) -> date | None:
+    def check_date(self, mention: Mention, claim: DateClaim | None, *, start: bool) -> date | None:
         if claim is None:
             return None
-        if not self.locate(doc_id, claim.page, claim.quote, min_words=1):
+        if not self.locate(mention.doc_id, claim.page, claim.quote, min_words=1):
             return None
-        if claim.value not in dates_in(claim.quote):
+        wrong_end = any(claim.value == r[1 if start else 0] for r in ranges_in(claim.quote))
+        if claim.value not in dates_in(claim.quote) or wrong_end:
             self.result.issues.append(
-                f"{doc_id}: {claim.value.isoformat()} tarihi alıntıda yazmıyor, kullanılmadı: “{claim.quote[:120]}”"
+                f"{mention.doc_id}: {claim.value.isoformat()} tarihi alıntıda bu anlamda yazmıyor, kullanılmadı: "
+                f"“{claim.quote[:120]}”"
             )
             return None
         return claim.value
 
-    def drop_report_days(self, starts: list[tuple[Mention, date | None]]) -> set[date]:
-        """Removes start dates that only say when a report was written.
+    def own_date(self, mention: Mention, day: date | None) -> bool:
+        """The claimed date is only the day the document was written."""
+        written = self.written.get(mention.doc_id)
+        return bool(written and day == written[0] and day not in dates_in(mention.quote))
 
-        A daily report's own date may be the start of what it describes. It cannot be when an older document
-        already describes the event, or when another document states an earlier start.
-        """
-        written = {m.doc_id: document_date(self.documents[m.doc_id]) for m, _ in starts}
-        report_days = [
-            (m, d) for m, d in starts if d and d == written[m.doc_id] and d not in dates_in(m.quote)
-        ]
-        stated = {d for m, d in starts if d and (m, d) not in report_days}
-        earliest = min(stated | {d for d in written.values() if d}, default=None)
-        kept = set(stated)
-        for mention, day in report_days:
-            if earliest and earliest < day:
+    def trusted(self, mention: Mention, day: date) -> bool:
+        """The writing day counts as the event day only in a site report that does not point to the past."""
+        if not self.own_date(mention, day):
+            return True
+        return self.written[mention.doc_id][1] and not _RELATIVE.search(lower(mention.quote))
+
+    def resolve_starts(self, claims: list[tuple[Mention, date | None]], doubts: list[str]) -> list[date]:
+        """Start candidates. A document that describes an event was written on or after its first day."""
+        usable = [(m, d) for m, d in claims if d and self.trusted(m, d)]
+        report_days = {d for m, d in usable if self.own_date(m, d)}
+        stated = {d for m, d in usable if not self.own_date(m, d)}
+        for mention, day in claims:
+            if day and not self.trusted(mention, day):
                 self.result.issues.append(
-                    f"{mention.doc_id}: {day.isoformat()} rapor günüdür, olay daha önce başlamış. Başlangıç sayılmadı."
+                    f"{mention.doc_id}: {day.isoformat()} belgenin yazıldığı gün, başlangıç sayılmadı."
                 )
-            else:
-                kept.add(day)
-        return kept
+        candidates = stated | report_days
+        if not candidates:
+            return []
+
+        first = min(candidates)
+        for day in sorted(report_days - stated):
+            if day > first:
+                candidates.discard(day)
+                self.result.issues.append(
+                    f"{day.isoformat()} rapor günüdür, olay daha önce başlamış. Başlangıç sayılmadı."
+                )
+
+        oldest = min((w[0] for m, _ in claims if (w := self.written.get(m.doc_id))), default=None)
+        if oldest and oldest < first:
+            doubts.append(
+                f"Olaydan {fmt(oldest)} tarihli bir belge de söz ediyor. Olay, bulunan {fmt(first)} tarihinden önce "
+                "başlamış olabilir."
+            )
+            # Only a report day is known, so a deadline from it could be too late to be safe.
+            return sorted(candidates) if stated else []
+        return sorted(candidates)
 
     def check_notice(self, claim: NoticeClaim, notes: list[str]) -> Notice | None:
         evidence = self.locate(claim.doc_id, claim.page, claim.quote)
         if evidence is None:
+            notes.append(f"{claim.doc_id}: bildirim iddiası belgede doğrulanamadı, sayılmadı.")
             return None
         if claim.recipient != "administration":
             notes.append(f"{claim.doc_id}: idareye yazılmadığı için bildirim sayılmadı.")
@@ -184,7 +274,84 @@ class _Checker:
         if claim.channel != "written":
             notes.append(f"{claim.doc_id}: sözlü olduğu için yazılı bildirim sayılmadı.")
             return None
-        return Notice(date=self.check_date(claim.doc_id, claim.date), evidence=evidence)
+        written = self.written[claim.doc_id]
+        if written and written[1]:
+            notes.append(f"{claim.doc_id}: günlük rapor bildirim sayılmadı.")
+            return None
+        if is_email(self.documents[claim.doc_id]):
+            notes.append(
+                f"{claim.doc_id}: e-posta. Muhatabını ve yazılı bildirim sayılıp sayılmayacağını kontrol edin."
+            )
+            return Notice(date=None, evidence=evidence)
+        # The notice date is the date of the letter, never another date that the letter mentions.
+        if written and claim.date and claim.date.value == written[0]:
+            return Notice(date=written[0], evidence=evidence)
+        notes.append(f"{claim.doc_id}: bildirimin tarihi doğrulanamadı.")
+        return Notice(date=None, evidence=evidence)
+
+
+def _title(claim: EventClaim, issues: list[str]) -> str:
+    """Titles are free model text, so they must not carry a date."""
+    if not dates_in(claim.title) and not re.search(rf"\b(?:{_MONTH}|son gün|bildirim)", lower(claim.title)):
+        return claim.title
+    issues.append(f"Tarih veya süre içeren başlık değiştirildi: “{claim.title[:120]}”")
+    return CAUSE_TITLES[claim.cause]
+
+
+def _check_event(claim: EventClaim, event_id: str, checker: _Checker) -> Event | None:
+    doubts: list[str] = []
+    notes: list[str] = []
+    evidence: list[Evidence] = []
+    kept: list[Mention] = []
+    starts: list[tuple[Mention, date | None]] = []
+    ends: set[date] = set()
+    unproven: list[tuple[str, date, bool]] = []
+
+    for mention in claim.mentions:
+        found = checker.locate(mention.doc_id, mention.page, mention.quote)
+        start = checker.check_date(mention, mention.start, start=True) if found else None
+        end = checker.check_date(mention, mention.end, start=False) if found else None
+        unproven += [(mention.doc_id, mention.start.value, True)] if mention.start and not start else []
+        unproven += [(mention.doc_id, mention.end.value, False)] if mention.end and not end else []
+        if found is None:
+            continue
+        evidence.append(found)
+        kept.append(mention)
+        starts.append((mention, start))
+        if end and checker.trusted(mention, end):
+            ends.add(end)
+    if not evidence:
+        return None
+
+    start_candidates = checker.resolve_starts(starts, doubts)
+    end_candidates = sorted(ends)
+    for doc_id, day, is_start in unproven:
+        if day not in (start_candidates if is_start else end_candidates):
+            kind = "başlangıç" if is_start else "bitiş"
+            doubts.append(f"{doc_id}: {fmt(day)} {kind} tarihi belgede doğrulanamadı. Belgeyi kontrol edin.")
+    ongoing = [m for m in kept if m.state == "ongoing"]
+    for mention in ongoing if end_candidates else []:
+        written = checker.written[mention.doc_id]
+        if written is None or written[0] > end_candidates[-1]:
+            doubts.append(f"{mention.doc_id}: olayın sürdüğünü yazıyor, başka bir belge ise bittiğini.")
+
+    notices = [n for n in (checker.check_notice(c, notes) for c in claim.notices) if n]
+    official = [e for e in (checker.locate(c.doc_id, c.page, c.quote) for c in claim.official_documents) if e]
+    return Event(
+        id=event_id,
+        title=_title(claim, checker.result.issues),
+        cause=claim.cause,
+        start=start_candidates[0] if len(start_candidates) == 1 else None,
+        end=end_candidates[0] if len(end_candidates) == 1 else None,
+        ongoing=bool(ongoing) and not end_candidates and all(m.state != "ended" for m in kept),
+        start_candidates=start_candidates,
+        end_candidates=end_candidates,
+        evidence=evidence,
+        official_documents=official,
+        notices=notices,
+        notes=list(dict.fromkeys(notes)),
+        doubts=list(dict.fromkeys(doubts)),
+    )
 
 
 def verify(extraction: Extraction, documents: list[Document]) -> VerifiedFolder:
@@ -200,42 +367,10 @@ def verify(extraction: Extraction, documents: list[Document]) -> VerifiedFolder:
             result.issues.append("İhale ilan tarihi alıntıda yazmıyor, kullanılmadı.")
 
     for claim in extraction.events:
-        evidence, starts, ends, states = [], [], set(), set()
-        for mention in claim.mentions:
-            found = checker.locate(mention.doc_id, mention.page, mention.quote)
-            if found is None:
-                continue
-            evidence.append(found)
-            states.add(mention.state)
-            starts.append((mention, checker.check_date(mention.doc_id, mention.start)))
-            ends.add(checker.check_date(mention.doc_id, mention.end))
-        if not evidence:
-            result.rejected.append(
-                Rejection(title=claim.title, reason="Alıntıların hiçbiri belgelerde bulunamadı.")
-            )
-            continue
-
-        start_candidates = sorted(checker.drop_report_days(starts))
-        end_candidates = sorted(d for d in ends if d)
-        notes: list[str] = []
-        notices = [n for n in (checker.check_notice(c, notes) for c in claim.notices) if n]
-        official = [
-            e for e in (checker.locate(c.doc_id, c.page, c.quote) for c in claim.official_documents) if e
-        ]
-        result.events.append(
-            Event(
-                id=f"E{len(result.events) + 1}",
-                title=claim.title,
-                cause=claim.cause,
-                start=start_candidates[0] if len(start_candidates) == 1 else None,
-                end=end_candidates[0] if len(end_candidates) == 1 else None,
-                ongoing="ongoing" in states and "ended" not in states and not end_candidates,
-                start_candidates=start_candidates,
-                end_candidates=end_candidates,
-                evidence=evidence,
-                official_documents=official,
-                notices=notices,
-                notes=list(dict.fromkeys(notes)),
-            )
-        )
+        event = _check_event(claim, f"E{len(result.events) + 1}", checker)
+        if event:
+            result.events.append(event)
+        else:
+            reason = "Alıntıların hiçbiri belgelerde bulunamadı."
+            result.rejected.append(Rejection(title=_title(claim, result.issues), reason=reason))
     return result

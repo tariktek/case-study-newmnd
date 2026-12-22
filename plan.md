@@ -23,56 +23,56 @@ Tek link ile gösterilebilen, çalışan ve ölçülmüş bir ajan: repo, canlı
 Süreler tam gün çalışmaya göre kaba tahmindir.
 
 ### 0. Kurulum (yarım gün)
-- [ ] Repo, `uv`, ruff, pytest, `.env.example`
-- [ ] `CLAUDE.md` içindeki klasör yapısı
-- [ ] Madde 29'un güncel resmî metni, kaynağı ve erişim tarihiyle `data/legal/` altında
+- [x] Repo, `uv`, ruff, pytest, `.env.example`
+- [x] `CLAUDE.md` içindeki klasör yapısı
+- [x] Madde 29'un güncel resmî metni, kaynağı ve erişim tarihiyle `data/legal/` altında
 
-**Kabul:** Komutlar hatasız çalışıyor. `CLAUDE.md` kural tablosu resmî metinle karşılaştırıldı.
+**Kabul:** Komutlar hatasız çalışıyor. `CLAUDE.md` kural tablosu resmî metinle karşılaştırıldı. (4. fıkra ve 7. fıkranın son cümlesi yalnızca resmî olmayan kopyadan alındı, bkz. `data/legal/madde-29.md`.)
 
 ### 1. Kural motoru (yarım gün)
-- [ ] `models.py`: `Event`, `Notice`, `Evidence`, `Assessment`
-- [ ] Aşağıdaki 10 vaka JSON olarak
-- [ ] Önce testler, sonra `rules.py`
+- [x] `models.py`: `Event`, `Notice`, `Evidence`, `Assessment`
+- [x] Aşağıdaki 10 vaka JSON olarak
+- [x] Önce testler, sonra `rules.py`
 
 **Kabul:** 10 vakanın tamamı geçiyor. LLM kullanılmıyor.
 
 ### 2. Sentetik proje klasörü (1 gün)
-- [ ] 12 belge: sözleşme özeti, 6 günlük rapor, 3 e-posta, 1 resmî yazı, 1 meteoroloji yazısı
-- [ ] İçine gizlenmiş 4 olay: bildirilmemiş sel, idare kaynaklı gecikme, sıradan yağmur, tarihi belirsiz olay
-- [ ] Tuzaklar: aynı olayın iki belgede farklı tarihle geçmesi, bildirim sanılabilecek bir iç e-posta, ajana talimat veren bir cümle
-- [ ] Beklenen sonuçları içeren `expected.json`, ajan yazılmadan önce
+- [x] 12 belge: sözleşme özeti, 6 günlük rapor, 3 e-posta, 1 resmî yazı, 1 meteoroloji yazısı
+- [x] İçine gizlenmiş 4 olay: bildirilmemiş sel, idare kaynaklı gecikme, sıradan yağmur, tarihi belirsiz olay
+- [x] Tuzaklar: aynı olayın iki belgede farklı tarihle geçmesi, bildirim sanılabilecek bir iç e-posta, ajana talimat veren bir cümle
+- [x] Beklenen sonuçları içeren `expected.json`, ajan yazılmadan önce
 
 **Kabul:** Her belgede "sentetik" ibaresi var. Her olayın doğru alıntısı ve sayfası etiketli.
 
 ### 3. Ajan hattı (2 gün)
-- [ ] `ingest.py` ve `llm.py`
-- [ ] `extract.py`: şemaya uygun olay ve bildirim çıkarımı
-- [ ] `verify.py`: alıntı kontrolü (boşluk ve Unicode farklarını tolere eder, kelime farkını etmez)
-- [ ] `draft.py`: taslaktaki tarih ve maddeler yalnızca `Assessment` içinden gelir
-- [ ] `pipeline.py`: adım adım iz kaydı
+- [x] `ingest.py` ve `llm.py`
+- [x] `extract.py`: şemaya uygun olay ve bildirim çıkarımı
+- [x] `verify.py`: alıntı kontrolü (boşluk ve Unicode farklarını tolere eder, kelime farkını etmez)
+- [x] `draft.py`: taslaktaki tarih ve maddeler yalnızca `Assessment` içinden gelir
+- [x] `pipeline.py`: adım adım iz kaydı
 
 **Kabul:** Bildirilmemiş sel bulunuyor. Belgede olmayan bir alıntı elle verildiğinde reddediliyor.
 
 ### 4. Ölçüm (1 gün)
-- [ ] `evals/run.py` ve Markdown rapor
-- [ ] Karşılaştırma: aynı belgeler ve aynı modelle tek prompt
-- [ ] Her sistemi en az 3 kez çalıştır, değişkenliği yaz
-- [ ] Hata analizi: her hatanın sebebi ve türü
+- [x] `evals/run.py` ve Markdown rapor
+- [x] Karşılaştırma: aynı belgeler ve aynı modelle tek prompt
+- [x] Her sistemi en az 3 kez çalıştır, değişkenliği yaz
+- [x] Hata analizi: her hatanın sebebi ve türü
 
 **Kabul:** Rapor tek komutla yeniden üretiliyor. Sonuç kötüyse de yayımlanıyor.
 
 ### 5. Ekran ve yayın (1 gün)
-- [ ] Olay listesi, kalan güne göre sıralı
-- [ ] Olay detayı: vurgulanmış kaynak cümle, dayanak, eksik belgeler
-- [ ] Taslağı düzenle, onayla veya reddet. Karar kaydedilir
-- [ ] Demo tarihi seçilebilir (`as_of`)
-- [ ] Canlı demo: yalnızca hazır sentetik klasör, harcama sınırı
+- [x] Olay listesi, kalan güne göre sıralı
+- [x] Olay detayı: vurgulanmış kaynak cümle, dayanak, eksik belgeler
+- [x] Taslağı düzenle, onayla veya reddet. Karar kaydedilir
+- [x] Demo tarihi seçilebilir (`as_of`)
+- [ ] Canlı demo: yalnızca hazır sentetik klasör, harcama sınırı (kod hazır, yayına alınmadı)
 
-**Kabul:** Projeyi bilmeyen biri 1 dakikada kaçırılmak üzere olan olayı buluyor.
+**Kabul:** Projeyi bilmeyen biri 1 dakikada kaçırılmak üzere olan olayı buluyor. (Henüz bir kişiyle denenmedi.)
 
 ### 6. Anlatım (1 gün)
-- [ ] README: sorun, demo linki, mimari, sonuç tablosu, hatalar, sınırlar
-- [ ] 2 dakikalık video
+- [x] README: sorun, demo linki, mimari, sonuç tablosu, hatalar, sınırlar
+- [ ] 2 dakikalık video (metin: `docs/anlatim.md`)
 - [ ] Bir sözleşme yöneticisi veya şantiye şefiyle 20 dakikalık görüşme. Yapılamazsa yazıda belirt
 - [ ] CV'nin en üstüne tek link
 

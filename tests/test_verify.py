@@ -85,7 +85,8 @@ def test_date_that_is_not_written_in_its_quote_is_dropped():
     wrong = DateClaim(value=date(2026, 3, 2), page=2, quote=FLOOD_DATE.quote)
     result = verify(extraction(flood(mentions=[mention(start=wrong, end=None)])), DOCS)
     assert result.events[0].start is None
-    assert any("alıntıda yazmıyor" in i for i in result.issues)
+    assert any("bu anlamda yazmıyor" in i for i in result.issues)
+    assert any("02.03.2026" in d for d in result.events[0].doubts)
 
 
 def test_two_documents_with_different_dates_keep_both_candidates():
@@ -180,7 +181,7 @@ def test_report_day_is_not_the_start_when_an_older_document_describes_the_event(
     undated = slide("mail.txt", "Geçen hafta yolda toprak kayması olmuş.")
     result = verify(extraction(flood(mentions=[undated, REPORT_DAY])), REPORT_DAY_DOCS)
     assert result.events[0].start_candidates == []
-    assert any("rapor günü" in i for i in result.issues)
+    assert any("önce" in d and "17.03.2026" in d for d in result.events[0].doubts)
 
 
 def test_report_day_does_not_conflict_with_an_earlier_stated_date():

@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-22T14:03:18.653735",
+  "created_at": "2026-12-22T14:17:04.924655",
   "synthetic": true,
   "documents": [
     "01_sozlesme_ozeti.pdf",
@@ -160,68 +160,6 @@
         "notices": []
       },
       {
-        "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
-        "cause": "ordinary_weather",
-        "mentions": [
-          {
-            "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-            "page": 1,
-            "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi.",
-            "start": {
-              "value": "2026-03-10",
-              "page": 1,
-              "quote": "Rapor tarihi: 10.03.2026"
-            },
-            "end": null,
-            "state": "unknown"
-          },
-          {
-            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-            "page": 1,
-            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir.",
-            "start": {
-              "value": "2026-03-10",
-              "page": 1,
-              "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür"
-            },
-            "end": null,
-            "state": "unknown"
-          }
-        ],
-        "official_documents": [
-          {
-            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-            "page": 1,
-            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-          }
-        ],
-        "notices": []
-      },
-      {
-        "title": "Kiralık beton pompası arızası",
-        "cause": "not_listed",
-        "mentions": [
-          {
-            "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-            "page": 1,
-            "quote": "Kiralık beton pompası arızalandı, iki saat beklendi. Öğleden sonra grobeton dökümü tamamlandı.",
-            "start": {
-              "value": "2026-03-12",
-              "page": 1,
-              "quote": "Rapor tarihi: 12.03.2026"
-            },
-            "end": {
-              "value": "2026-03-12",
-              "page": 1,
-              "quote": "Rapor tarihi: 12.03.2026"
-            },
-            "state": "ended"
-          }
-        ],
-        "official_documents": [],
-        "notices": []
-      },
-      {
         "title": "Stok sahası yolunda toprak kayması",
         "cause": "natural_disaster",
         "mentions": [
@@ -257,6 +195,72 @@
             }
           }
         ]
+      },
+      {
+        "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+        "cause": "ordinary_weather",
+        "mentions": [
+          {
+            "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+            "page": 1,
+            "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi.",
+            "start": {
+              "value": "2026-03-10",
+              "page": 1,
+              "quote": "Rapor tarihi: 10.03.2026"
+            },
+            "end": {
+              "value": "2026-03-10",
+              "page": 1,
+              "quote": "Rapor tarihi: 10.03.2026"
+            },
+            "state": "ended"
+          },
+          {
+            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+            "page": 1,
+            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir.",
+            "start": {
+              "value": "2026-03-10",
+              "page": 1,
+              "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür"
+            },
+            "end": null,
+            "state": "unknown"
+          }
+        ],
+        "official_documents": [
+          {
+            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+            "page": 1,
+            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+          }
+        ],
+        "notices": []
+      },
+      {
+        "title": "Kiralık beton pompası arızası",
+        "cause": "not_listed",
+        "mentions": [
+          {
+            "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+            "page": 1,
+            "quote": "Kiralık beton pompası arızalandı, iki saat beklendi.",
+            "start": {
+              "value": "2026-03-12",
+              "page": 1,
+              "quote": "Rapor tarihi: 12.03.2026"
+            },
+            "end": {
+              "value": "2026-03-12",
+              "page": 1,
+              "quote": "Rapor tarihi: 12.03.2026"
+            },
+            "state": "ended"
+          }
+        ],
+        "official_documents": [],
+        "notices": []
       }
     ]
   },
@@ -313,7 +317,8 @@
         "notes": [
           "08_eposta_2026-03-04_sel.txt: idareye yazılmadığı için bildirim sayılmadı.",
           "08_eposta_2026-03-04_sel.txt: sözlü olduğu için yazılı bildirim sayılmadı."
-        ]
+        ],
+        "doubts": []
       },
       {
         "id": "E2",
@@ -346,67 +351,11 @@
         ],
         "official_documents": [],
         "notices": [],
-        "notes": []
+        "notes": [],
+        "doubts": []
       },
       {
         "id": "E3",
-        "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
-        "cause": "ordinary_weather",
-        "start": "2026-03-10",
-        "end": null,
-        "ongoing": false,
-        "start_candidates": [
-          "2026-03-10"
-        ],
-        "end_candidates": [],
-        "evidence": [
-          {
-            "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-            "page": 1,
-            "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-          },
-          {
-            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-            "page": 1,
-            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-          }
-        ],
-        "official_documents": [
-          {
-            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-            "page": 1,
-            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-          }
-        ],
-        "notices": [],
-        "notes": []
-      },
-      {
-        "id": "E4",
-        "title": "Kiralık beton pompası arızası",
-        "cause": "not_listed",
-        "start": "2026-03-12",
-        "end": "2026-03-12",
-        "ongoing": false,
-        "start_candidates": [
-          "2026-03-12"
-        ],
-        "end_candidates": [
-          "2026-03-12"
-        ],
-        "evidence": [
-          {
-            "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-            "page": 1,
-            "quote": "Kiralık beton pompası arızalandı, iki saat beklendi. Öğleden sonra grobeton dökümü tamamlandı."
-          }
-        ],
-        "official_documents": [],
-        "notices": [],
-        "notes": []
-      },
-      {
-        "id": "E5",
         "title": "Stok sahası yolunda toprak kayması",
         "cause": "natural_disaster",
         "start": null,
@@ -430,7 +379,69 @@
         "notices": [],
         "notes": [
           "10_eposta_2026-03-16_stok_sahasi.txt: idareye yazılmadığı için bildirim sayılmadı."
-        ]
+        ],
+        "doubts": []
+      },
+      {
+        "id": "E4",
+        "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+        "cause": "ordinary_weather",
+        "start": "2026-03-10",
+        "end": "2026-03-10",
+        "ongoing": false,
+        "start_candidates": [
+          "2026-03-10"
+        ],
+        "end_candidates": [
+          "2026-03-10"
+        ],
+        "evidence": [
+          {
+            "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+            "page": 1,
+            "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+          },
+          {
+            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+            "page": 1,
+            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+          }
+        ],
+        "official_documents": [
+          {
+            "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+            "page": 1,
+            "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+          }
+        ],
+        "notices": [],
+        "notes": [],
+        "doubts": []
+      },
+      {
+        "id": "E5",
+        "title": "Kiralık beton pompası arızası",
+        "cause": "not_listed",
+        "start": "2026-03-12",
+        "end": "2026-03-12",
+        "ongoing": false,
+        "start_candidates": [
+          "2026-03-12"
+        ],
+        "end_candidates": [
+          "2026-03-12"
+        ],
+        "evidence": [
+          {
+            "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+            "page": 1,
+            "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+          }
+        ],
+        "official_documents": [],
+        "notices": [],
+        "notes": [],
+        "doubts": []
       }
     ],
     "rejected": [],
@@ -441,12 +452,12 @@
       "page": 1,
       "quote": "İhale ilan tarihi: 06.10.2025"
     },
-    "quotes_checked": 30,
+    "quotes_checked": 31,
     "quotes_rejected": 0
   },
   "narratives": {
     "E1": {
-      "body": "Saat 14.30 sularında Karaçay Deresi taşmış ve A blok temel çukuru tamamen su altında kalmıştır. Yeşildere istasyonunda aynı gün 24 saatte 112,4 mm yağış ölçülmüştür. Taşkından kalan çamurun temel çukurundan temizlenmesi çalışması yürütülmektedir.",
+      "body": "Yeşildere istasyonunda 24 saatte 112,4 mm yağış ölçülmüştür. Aynı gün saat 14.30 sularında Karaçay Deresi taşmış ve A blok temel çukuru tamamen su altında kalmıştır. Taşkından kalan çamurun temel çukurundan temizlenmesi çalışmaları sürmektedir.",
       "from_model": true,
       "problem": null
     }
@@ -458,10 +469,10 @@
       "model": "claude-opus-5-6",
       "effort": "medium",
       "prompt_version": "extract-v2",
-      "input_tokens": 8102,
-      "output_tokens": 2849,
-      "cost_usd": 0.0954864,
-      "seconds": 19.64,
+      "input_tokens": 8101,
+      "output_tokens": 2864,
+      "cost_usd": 0.0957784,
+      "seconds": 22.89,
       "ok": true,
       "error": null
     },
@@ -470,11 +481,11 @@
       "provider": "claude-cli",
       "model": "claude-opus-5-6",
       "effort": "medium",
-      "prompt_version": "draft-v1",
-      "input_tokens": 1563,
+      "prompt_version": "draft-v2",
+      "input_tokens": 1485,
       "output_tokens": 180,
-      "cost_usd": 0.0108388,
-      "seconds": 3.79,
+      "cost_usd": 0.015472,
+      "seconds": 6.68,
       "ok": true,
       "error": null
     }
@@ -490,7 +501,7 @@
     },
     {
       "step": "verify",
-      "detail": "30 alıntı kontrol edildi, 0 alıntı ve 0 olay reddedildi."
+      "detail": "31 alıntı kontrol edildi, 0 alıntı ve 0 olay reddedildi."
     },
     {
       "step": "draft",

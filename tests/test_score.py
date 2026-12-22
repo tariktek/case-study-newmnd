@@ -19,6 +19,7 @@ def perfect() -> list[Predicted]:
             title=e["title"],
             cause=e["causes"][0],
             start_dates=e.get("start_candidates") or ([e["start"]] if e["start"] else []),
+            end_dates=[e["end"]] if e["end"] else [],
             status=e["status"],
             deadline=e["deadline"],
             days_left=e["days_left"],

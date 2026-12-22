@@ -56,6 +56,8 @@ def assess(event: Event, *, as_of: date, tender_date: date | None) -> Assessment
     if len(ends) > 1:
         warnings.append("Belgelerde farklı bitiş tarihleri var: " + ", ".join(map(fmt, ends)) + ".")
 
+    warnings += event.doubts
+
     # A notice dated after the evaluation day has not happened yet.
     notices = [n for n in event.notices if n.date is None or n.date <= as_of]
     notice = min((n.date for n in notices if n.date), default=None)
@@ -103,8 +105,8 @@ def assess(event: Event, *, as_of: date, tender_date: date | None) -> Assessment
         )
     if not starts:
         return result(3, review, "Olayın başlangıç tarihi belgelerde açıkça yazmıyor.", ["7"])
-    if start is None or len(ends) > 1:
-        return result(3, review, "Belgelerdeki tarihler birbiriyle çelişiyor.", ["7"])
+    if start is None or len(ends) > 1 or event.doubts or (event.ongoing and end and end < as_of):
+        return result(3, review, "Belgelerdeki tarihler çelişiyor veya doğrulanamadı.", ["7"])
     if end and end < start:
         return result(3, review, "Bitiş tarihi başlangıçtan önce görünüyor.", ["7"])
     if notice and notice < start:
@@ -176,20 +178,17 @@ def conditions(event: Event, assessment: Assessment) -> list[Condition]:
     if event.cause is Cause.ADMINISTRATION:
         return judged
 
+    label = "Süresinde yazılı bildirim"
+    sources = ", ".join(dict.fromkeys(n.evidence.doc_id for n in event.notices if n.evidence))
     if assessment.status is Status.NOTICE_GIVEN:
-        notice = Condition(
-            label="Süresinde yazılı bildirim", state=ConditionState.FOUND, detail="Klasörde bulundu."
-        )
+        detail = f"{sources or 'Klasörde bulundu'}. Muhatabının idare olduğunu kontrol edin."
+        notice = Condition(label=label, state=ConditionState.FOUND, detail=detail)
     elif event.notices:
-        notice = Condition(
-            label="Süresinde yazılı bildirim", state=human, detail="Bildirim var, süresi kontrol edilmeli."
-        )
+        detail = f"{sources or 'Bildirim var'}. Süresi ve muhatabı kontrol edilmeli."
+        notice = Condition(label=label, state=human, detail=detail)
     else:
-        notice = Condition(
-            label="Süresinde yazılı bildirim",
-            state=ConditionState.MISSING,
-            detail="İdareye yazılmış bildirim bulunamadı.",
-        )
+        detail = "İdareye yazılmış bildirim bulunamadı."
+        notice = Condition(label=label, state=ConditionState.MISSING, detail=detail)
     if event.official_documents:
         names = ", ".join(dict.fromkeys(e.doc_id for e in event.official_documents))
         official = Condition(label="Yetkili merci belgesi", state=ConditionState.FOUND, detail=names)
