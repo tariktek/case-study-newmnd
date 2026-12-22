@@ -74,7 +74,6 @@ Süreler tam gün çalışmaya göre kaba tahmindir.
 - [x] README: sorun, demo linki, mimari, sonuç tablosu, hatalar, sınırlar
 - [ ] 2 dakikalık video (metin: `docs/anlatim.md`)
 - [ ] Bir sözleşme yöneticisi veya şantiye şefiyle 20 dakikalık görüşme. Yapılamazsa yazıda belirt
-- [ ] CV'nin en üstüne tek link
 
 ## Kural vakaları
 
