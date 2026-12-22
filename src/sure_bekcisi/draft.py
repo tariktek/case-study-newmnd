@@ -87,8 +87,10 @@ def render_draft(event: Event, assessment: Assessment, narrative: str) -> str:
             "dikkate alınmasını talep ederiz."
         )
     else:
-        end = f", bitiş tarihi {fmt(assessment.end)}" if assessment.end else ""
-        request = f"Olayın başlangıç tarihi {fmt(assessment.start)}{end} olup işbu bildirim yirmi günlük süre içinde yapılmaktadır."
+        request = "İşbu bildirim, olayın meydana geldiği tarihi izleyen yirmi gün içinde yapılmaktadır."
+    dates = f"Olay başlangıcı: {fmt(assessment.start)}"
+    if assessment.end:
+        dates += f"\nOlay bitişi: {fmt(assessment.end)}"
     # Internal records may contain private remarks, so they are listed for the reviewer and never attached.
     official = list(dict.fromkeys(e.doc_id for e in event.official_documents))
     attached = (
@@ -102,7 +104,7 @@ Sayı: [sayı]
 Tarih: [gönderim tarihi]
 Konu: Süre uzatımı bildirimi
 
-Olay başlangıcı: {fmt(assessment.start)}
+{dates}
 
 {narrative}
 
@@ -116,6 +118,7 @@ Ekler:
 {attached}
 
 --- Buradan aşağısı gönderilmez, kontrol içindir ---
+Son bildirim günü: {fmt(assessment.deadline)}
 Dayanak iç kayıtlar:
 {internal or "- yok"}
 """

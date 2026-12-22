@@ -8,7 +8,7 @@ from datetime import date
 
 from pydantic import BaseModel
 
-from .extract import DateClaim, Extraction, NoticeClaim
+from .extract import DateClaim, Extraction, Mention, NoticeClaim
 from .ingest import Document
 from .models import Event, Evidence, Notice
 
@@ -35,6 +35,8 @@ _MONTHS = [
 _NUMERIC = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)")
 _ISO = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
 _WRITTEN = re.compile(rf"(?<!\d)(\d{{1,2}})\s+({'|'.join(_MONTHS)})\s+(\d{{4}})(?!\d)")
+
+_DOCUMENT_DATE = re.compile(r"^\s*(?:rapor tarihi|tarih)\s*:(.*)$", re.IGNORECASE | re.MULTILINE)
 
 
 class Rejection(BaseModel):
@@ -101,6 +103,15 @@ def dates_in(text: str) -> set[date]:
     return found
 
 
+def document_date(document: Document) -> date | None:
+    """The day the document was written, from its own date line."""
+    for line in _DOCUMENT_DATE.findall(document.pages[0] if document.pages else ""):
+        found = dates_in(line)
+        if len(found) == 1:
+            return found.pop()
+    return None
+
+
 class _Checker:
     def __init__(self, documents: list[Document]):
         self.documents = {d.doc_id: d for d in documents}
@@ -141,6 +152,28 @@ class _Checker:
             return None
         return claim.value
 
+    def drop_report_days(self, starts: list[tuple[Mention, date | None]]) -> set[date]:
+        """Removes start dates that only say when a report was written.
+
+        A daily report's own date may be the start of what it describes. It cannot be when an older document
+        already describes the event, or when another document states an earlier start.
+        """
+        written = {m.doc_id: document_date(self.documents[m.doc_id]) for m, _ in starts}
+        report_days = [
+            (m, d) for m, d in starts if d and d == written[m.doc_id] and d not in dates_in(m.quote)
+        ]
+        stated = {d for m, d in starts if d and (m, d) not in report_days}
+        earliest = min(stated | {d for d in written.values() if d}, default=None)
+        kept = set(stated)
+        for mention, day in report_days:
+            if earliest and earliest < day:
+                self.result.issues.append(
+                    f"{mention.doc_id}: {day.isoformat()} rapor günüdür, olay daha önce başlamış. Başlangıç sayılmadı."
+                )
+            else:
+                kept.add(day)
+        return kept
+
     def check_notice(self, claim: NoticeClaim, notes: list[str]) -> Notice | None:
         evidence = self.locate(claim.doc_id, claim.page, claim.quote)
         if evidence is None:
@@ -167,14 +200,14 @@ def verify(extraction: Extraction, documents: list[Document]) -> VerifiedFolder:
             result.issues.append("İhale ilan tarihi alıntıda yazmıyor, kullanılmadı.")
 
     for claim in extraction.events:
-        evidence, starts, ends, states = [], set(), set(), set()
+        evidence, starts, ends, states = [], [], set(), set()
         for mention in claim.mentions:
             found = checker.locate(mention.doc_id, mention.page, mention.quote)
             if found is None:
                 continue
             evidence.append(found)
             states.add(mention.state)
-            starts.add(checker.check_date(mention.doc_id, mention.start))
+            starts.append((mention, checker.check_date(mention.doc_id, mention.start)))
             ends.add(checker.check_date(mention.doc_id, mention.end))
         if not evidence:
             result.rejected.append(
@@ -182,7 +215,7 @@ def verify(extraction: Extraction, documents: list[Document]) -> VerifiedFolder:
             )
             continue
 
-        start_candidates = sorted(d for d in starts if d)
+        start_candidates = sorted(checker.drop_report_days(starts))
         end_candidates = sorted(d for d in ends if d)
         notes: list[str] = []
         notices = [n for n in (checker.check_notice(c, notes) for c in claim.notices) if n]

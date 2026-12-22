@@ -8,10 +8,12 @@ import shutil
 import subprocess
 import tempfile
 import time
-from typing import Protocol, TypeVar
+from typing import TYPE_CHECKING, Protocol, TypeVar
 
-import anthropic
 from pydantic import BaseModel, ValidationError
+
+if TYPE_CHECKING:
+    import anthropic
 
 DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_EFFORT = "medium"
@@ -103,10 +105,14 @@ class AnthropicLLM(_Base):
         effort: str = DEFAULT_EFFORT,
         client: anthropic.Anthropic | None = None,
     ):
+        import anthropic  # slow import, not needed to show a recorded run
+
         super().__init__(model, effort)
         self.client = client or anthropic.Anthropic()
 
     def _call(self, record: CallRecord, system: str, user: str, schema: type[T]) -> T:
+        import anthropic
+
         try:
             response = self.client.messages.parse(
                 model=self.model,

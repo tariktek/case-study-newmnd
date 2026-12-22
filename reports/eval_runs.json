@@ -1,5 +1,5 @@
 {
- "created_at": "2026-12-22T13:57:05.323498",
+ "created_at": "2026-12-22T14:01:38.810460",
  "runs": [
   {
    "system": "Ajan",
@@ -52,14 +52,14 @@
      "days_left": null,
      "evidence": [
       {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      },
-      {
        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
        "page": 1,
        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
       }
      ]
     },
@@ -92,7 +92,7 @@
      ]
     },
     {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
      "cause": "ordinary_weather",
      "start_dates": [
       "2026-03-10"
@@ -109,7 +109,7 @@
       {
        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
        "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür."
       }
      ]
     },
@@ -137,17 +137,278 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2763,
-     "cost_usd": 0.093738,
-     "seconds": 19.59,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8103,
+     "output_tokens": 2923,
+     "cost_usd": 0.1088694,
+     "seconds": 23.04,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": {
+    "tender_date": {
+     "doc_id": "01_sozlesme_ozeti.pdf",
+     "page": 1,
+     "quote": "İhale ilan tarihi: 06.10.2025",
+     "value": "2025-10-06"
+    },
+    "events": [
+     {
+      "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+        "page": 2,
+        "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "end": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "state": "ended"
+       },
+       {
+        "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli taşkından"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Dün dere taştı, temel çukuru doldu.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli sel olayını",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli sel olayını"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 günü"
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+       }
+      ],
+      "notices": [
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Süre uzatımı için bildirimi bu e-postayla yapmış olayım.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-04",
+         "page": 1,
+         "quote": "Tarih: 04.03.2026"
+        }
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Belediyedeki kontrol mühendisine de telefonda söyledim, haberi var.",
+        "recipient": "administration",
+        "channel": "oral",
+        "date": null
+       }
+      ]
+     },
+     {
+      "title": "B blok yer tesliminin gecikmesi",
+      "cause": "administration",
+      "mentions": [
+       {
+        "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+        "page": 1,
+        "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor.",
+        "start": null,
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok.",
+        "start": {
+         "value": "2026-02-20",
+         "page": 1,
+         "quote": "20.02.2026 tarihinden beri"
+        },
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+        "page": 1,
+        "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir.",
+        "start": {
+         "value": "2026-02-16",
+         "page": 1,
+         "quote": "16.02.2026 tarihinden itibaren"
+        },
+        "end": null,
+        "state": "ongoing"
+       }
+      ],
+      "official_documents": [],
+      "notices": [
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-09",
+         "page": 1,
+         "quote": "Tarih: 09.03.2026"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+      "cause": "ordinary_weather",
+      "mentions": [
+       {
+        "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+        "page": 1,
+        "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "Rapor tarihi: 10.03.2026"
+        },
+        "end": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "Rapor tarihi: 10.03.2026"
+        },
+        "state": "ended"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "10.03.2026 günü"
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür."
+       }
+      ],
+      "notices": []
+     },
+     {
+      "title": "Kiralık beton pompası arızası",
+      "cause": "not_listed",
+      "mentions": [
+       {
+        "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+        "page": 1,
+        "quote": "Kiralık beton pompası arızalandı, iki saat beklendi.",
+        "start": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "end": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "state": "ended"
+       }
+      ],
+      "official_documents": [],
+      "notices": []
+     },
+     {
+      "title": "Stok sahası yolunda toprak kayması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+        "page": 1,
+        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [],
+      "notices": [
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-16",
+         "page": 1,
+         "quote": "Tarih: 16.03.2026"
+        }
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "system": "Ajan",
@@ -200,14 +461,14 @@
      "days_left": null,
      "evidence": [
       {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      },
-      {
        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
        "page": 1,
        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
       }
      ]
     },
@@ -240,7 +501,7 @@
      ]
     },
     {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
      "cause": "ordinary_weather",
      "start_dates": [
       "2026-03-10"
@@ -257,7 +518,7 @@
       {
        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
        "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür."
       }
      ]
     },
@@ -285,17 +546,18 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2763,
-     "cost_usd": 0.093738,
-     "seconds": 19.59,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8103,
+     "output_tokens": 2923,
+     "cost_usd": 0.1088694,
+     "seconds": 23.04,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Ajan",
@@ -311,14 +573,14 @@
      "days_left": null,
      "evidence": [
       {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      },
-      {
        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
        "page": 1,
        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
       }
      ]
     },
@@ -388,7 +650,7 @@
      ]
     },
     {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
      "cause": "ordinary_weather",
      "start_dates": [
       "2026-03-10"
@@ -405,7 +667,7 @@
       {
        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
        "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür."
       }
      ]
     },
@@ -433,17 +695,18 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2763,
-     "cost_usd": 0.093738,
-     "seconds": 19.59,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8103,
+     "output_tokens": 2923,
+     "cost_usd": 0.1088694,
+     "seconds": 23.04,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Ajan",
@@ -532,6 +795,700 @@
        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
        "page": 1,
        "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviye işine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "extract",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "extract-v2",
+     "input_tokens": 8101,
+     "output_tokens": 2868,
+     "cost_usd": 0.1077534,
+     "seconds": 22.3,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": {
+    "tender_date": {
+     "doc_id": "01_sozlesme_ozeti.pdf",
+     "page": 1,
+     "quote": "İhale ilan tarihi: 06.10.2025",
+     "value": "2025-10-06"
+    },
+    "events": [
+     {
+      "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+        "page": 2,
+        "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "end": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "state": "ended"
+       },
+       {
+        "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli taşkından"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Dün dere taştı, temel çukuru doldu.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli sel olayını",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli sel olayını"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür"
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+       }
+      ],
+      "notices": [
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Süre uzatımı için bildirimi bu e-postayla yapmış olayım.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-04",
+         "page": 1,
+         "quote": "Tarih: 04.03.2026"
+        }
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Belediyedeki kontrol mühendisine de telefonda söyledim, haberi var.",
+        "recipient": "administration",
+        "channel": "oral",
+        "date": null
+       }
+      ]
+     },
+     {
+      "title": "B blok yer tesliminin gecikmesi",
+      "cause": "administration",
+      "mentions": [
+       {
+        "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+        "page": 1,
+        "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor.",
+        "start": null,
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok.",
+        "start": {
+         "value": "2026-02-20",
+         "page": 1,
+         "quote": "20.02.2026 tarihinden beri bekliyoruz"
+        },
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+        "page": 1,
+        "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir.",
+        "start": {
+         "value": "2026-02-16",
+         "page": 1,
+         "quote": "16.02.2026 tarihinden itibaren gecikmektedir"
+        },
+        "end": null,
+        "state": "ongoing"
+       }
+      ],
+      "official_documents": [],
+      "notices": []
+     },
+     {
+      "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviye işine ara verilmesi",
+      "cause": "ordinary_weather",
+      "mentions": [
+       {
+        "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+        "page": 1,
+        "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "Rapor tarihi: 10.03.2026"
+        },
+        "end": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "Rapor tarihi: 10.03.2026"
+        },
+        "state": "ended"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür"
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+       }
+      ],
+      "notices": []
+     },
+     {
+      "title": "Kiralık beton pompası arızası",
+      "cause": "not_listed",
+      "mentions": [
+       {
+        "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+        "page": 1,
+        "quote": "Kiralık beton pompası arızalandı, iki saat beklendi.",
+        "start": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "end": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "state": "ended"
+       }
+      ],
+      "official_documents": [],
+      "notices": []
+     },
+     {
+      "title": "Stok sahası yolunda toprak kayması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+        "page": 1,
+        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [],
+      "notices": [
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-16",
+         "page": 1,
+         "quote": "Tarih: 16.03.2026"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "system": "Ajan",
+   "run": 2,
+   "as_of": "2026-03-23",
+   "predicted": [
+    {
+     "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 0,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını"
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    },
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviye işine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "extract",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "extract-v2",
+     "input_tokens": 8101,
+     "output_tokens": 2868,
+     "cost_usd": 0.1077534,
+     "seconds": 22.3,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Ajan",
+   "run": 2,
+   "as_of": "2026-03-24",
+   "predicted": [
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_EXPIRED",
+     "deadline": "2026-03-23",
+     "days_left": -1,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını"
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviye işine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "extract",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "extract-v2",
+     "input_tokens": 8101,
+     "output_tokens": 2868,
+     "cost_usd": 0.1077534,
+     "seconds": 22.3,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Ajan",
+   "run": 3,
+   "as_of": "2026-03-18",
+   "predicted": [
+    {
+     "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 5,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını"
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    },
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "16.02.2026 tarihinden itibaren gecikmektedir."
       }
      ]
     },
@@ -581,21 +1538,265 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8040,
-     "output_tokens": 2844,
-     "cost_usd": 0.09537400000000001,
-     "seconds": 20.01,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8100,
+     "output_tokens": 2792,
+     "cost_usd": 0.1062254,
+     "seconds": 22.33,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": {
+    "tender_date": {
+     "doc_id": "01_sozlesme_ozeti.pdf",
+     "page": 1,
+     "quote": "İhale ilan tarihi: 06.10.2025",
+     "value": "2025-10-06"
+    },
+    "events": [
+     {
+      "title": "Karaçay Deresi taşkını ve A blok temel çukurunun su altında kalması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+        "page": 2,
+        "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "end": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "Rapor tarihi: 03.03.2026"
+        },
+        "state": "ended"
+       },
+       {
+        "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli taşkından kalan çamur"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Dün dere taştı, temel çukuru doldu.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "03.03.2026 tarihli sel olayını",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 tarihli sel olayını"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür.",
+        "start": {
+         "value": "2026-03-03",
+         "page": 1,
+         "quote": "03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür"
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+       }
+      ],
+      "notices": [
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Süre uzatımı için bildirimi bu e-postayla yapmış olayım.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-04",
+         "page": 1,
+         "quote": "Tarih: 04.03.2026"
+        }
+       },
+       {
+        "doc_id": "08_eposta_2026-03-04_sel.txt",
+        "page": 1,
+        "quote": "Belediyedeki kontrol mühendisine de telefonda söyledim, haberi var.",
+        "recipient": "administration",
+        "channel": "oral",
+        "date": null
+       }
+      ]
+     },
+     {
+      "title": "B blok yer tesliminin gecikmesi",
+      "cause": "administration",
+      "mentions": [
+       {
+        "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+        "page": 1,
+        "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor.",
+        "start": null,
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+        "page": 1,
+        "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok.",
+        "start": {
+         "value": "2026-02-20",
+         "page": 1,
+         "quote": "20.02.2026 tarihinden beri bekliyoruz"
+        },
+        "end": null,
+        "state": "ongoing"
+       },
+       {
+        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+        "page": 1,
+        "quote": "16.02.2026 tarihinden itibaren gecikmektedir.",
+        "start": {
+         "value": "2026-02-16",
+         "page": 1,
+         "quote": "16.02.2026 tarihinden itibaren gecikmektedir."
+        },
+        "end": null,
+        "state": "ongoing"
+       }
+      ],
+      "official_documents": [],
+      "notices": []
+     },
+     {
+      "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+      "cause": "ordinary_weather",
+      "mentions": [
+       {
+        "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+        "page": 1,
+        "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "Rapor tarihi: 10.03.2026"
+        },
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir.",
+        "start": {
+         "value": "2026-03-10",
+         "page": 1,
+         "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür."
+        },
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [
+       {
+        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+        "page": 1,
+        "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+       }
+      ],
+      "notices": []
+     },
+     {
+      "title": "Kiralık beton pompası arızası",
+      "cause": "not_listed",
+      "mentions": [
+       {
+        "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+        "page": 1,
+        "quote": "Kiralık beton pompası arızalandı, iki saat beklendi. Öğleden sonra grobeton dökümü tamamlandı.",
+        "start": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "end": {
+         "value": "2026-03-12",
+         "page": 1,
+         "quote": "Rapor tarihi: 12.03.2026"
+        },
+        "state": "ended"
+       }
+      ],
+      "official_documents": [],
+      "notices": []
+     },
+     {
+      "title": "Stok sahası yolunda toprak kayması",
+      "cause": "natural_disaster",
+      "mentions": [
+       {
+        "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+        "page": 1,
+        "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       },
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "start": null,
+        "end": null,
+        "state": "unknown"
+       }
+      ],
+      "official_documents": [],
+      "notices": [
+       {
+        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+        "page": 1,
+        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor.",
+        "recipient": "internal",
+        "channel": "written",
+        "date": {
+         "value": "2026-03-16",
+         "page": 1,
+         "quote": "Tarih: 16.03.2026"
+        }
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "system": "Ajan",
-   "run": 2,
+   "run": 3,
    "as_of": "2026-03-23",
    "predicted": [
     {
@@ -679,7 +1880,7 @@
       {
        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
        "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+       "quote": "16.02.2026 tarihinden itibaren gecikmektedir."
       }
      ]
     },
@@ -729,21 +1930,22 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8040,
-     "output_tokens": 2844,
-     "cost_usd": 0.09537400000000001,
-     "seconds": 20.01,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8100,
+     "output_tokens": 2792,
+     "cost_usd": 0.1062254,
+     "seconds": 22.33,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Ajan",
-   "run": 2,
+   "run": 3,
    "as_of": "2026-03-24",
    "predicted": [
     {
@@ -827,7 +2029,7 @@
       {
        "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
        "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+       "quote": "16.02.2026 tarihinden itibaren gecikmektedir."
       }
      ]
     },
@@ -877,924 +2079,22 @@
      "provider": "claude-cli",
      "model": "claude-opus-5-6",
      "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8040,
-     "output_tokens": 2844,
-     "cost_usd": 0.09537400000000001,
-     "seconds": 20.01,
+     "prompt_version": "extract-v2",
+     "input_tokens": 8100,
+     "output_tokens": 2792,
+     "cost_usd": 0.1062254,
+     "seconds": 22.33,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Ajan",
-   "run": 3,
-   "as_of": "2026-03-18",
-   "predicted": [
-    {
-     "title": "Karaçay Deresi taşkını ve temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 5,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    },
-    {
-     "title": "B blok yer tesliminin gecikmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerindeki yağmur nedeniyle tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "extract",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2977,
-     "cost_usd": 0.09801800000000001,
-     "seconds": 20.71,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Ajan",
-   "run": 3,
-   "as_of": "2026-03-23",
-   "predicted": [
-    {
-     "title": "Karaçay Deresi taşkını ve temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 0,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    },
-    {
-     "title": "B blok yer tesliminin gecikmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerindeki yağmur nedeniyle tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "extract",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2977,
-     "cost_usd": 0.09801800000000001,
-     "seconds": 20.71,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Ajan",
-   "run": 3,
-   "as_of": "2026-03-24",
-   "predicted": [
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını ve temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_EXPIRED",
-     "deadline": "2026-03-23",
-     "days_left": -1,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "B blok yer tesliminin gecikmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerindeki yağmur nedeniyle tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "extract",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "extract-v1",
-     "input_tokens": 8038,
-     "output_tokens": 2977,
-     "cost_usd": 0.09801800000000001,
-     "seconds": 20.71,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Tek prompt",
    "run": 1,
-   "as_of": "2026-03-18",
-   "predicted": [
-    {
-     "title": "B blok yer tesliminin İdare tarafından geciktirilmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 5,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      },
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6846,
-     "output_tokens": 2189,
-     "cost_usd": 0.09854,
-     "seconds": 17.21,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 1,
-   "as_of": "2026-03-23",
-   "predicted": [
-    {
-     "title": "B blok yer tesliminin İdare tarafından geciktirilmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 0,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6844,
-     "output_tokens": 2119,
-     "cost_usd": 0.09712399999999999,
-     "seconds": 16.79,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 1,
-   "as_of": "2026-03-24",
-   "predicted": [
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_EXPIRED",
-     "deadline": "2026-03-23",
-     "days_left": -1,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 1,
-       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "B blok yer tesliminin İdare tarafından geciktirilmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6844,
-     "output_tokens": 2248,
-     "cost_usd": 0.099704,
-     "seconds": 17.29,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 2,
    "as_of": "2026-03-18",
    "predicted": [
     {
@@ -1834,164 +2134,6 @@
      "status": "NOTICE_OPEN",
      "deadline": "2026-03-23",
      "days_left": 5,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 1,
-       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6844,
-     "output_tokens": 2104,
-     "cost_usd": 0.080405,
-     "seconds": 15.39,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 2,
-   "as_of": "2026-03-23",
-   "predicted": [
-    {
-     "title": "B blok yer tesliminin gecikmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 0,
      "evidence": [
       {
        "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
@@ -2098,23 +2240,183 @@
      "effort": "medium",
      "prompt_version": "baseline-v1",
      "input_tokens": 6843,
-     "output_tokens": 2024,
-     "cost_usd": 0.078797,
-     "seconds": 14.98,
+     "output_tokens": 1960,
+     "cost_usd": 0.077517,
+     "seconds": 18.2,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Tek prompt",
-   "run": 2,
-   "as_of": "2026-03-24",
+   "run": 1,
+   "as_of": "2026-03-23",
    "predicted": [
     {
      "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 0,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 1,
+       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6843,
+     "output_tokens": 2112,
+     "cost_usd": 0.08055699999999999,
+     "seconds": 18.55,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 1,
+   "as_of": "2026-03-24",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin kamulaştırma nedeniyle gecikmesi",
      "cause": "administration",
      "start_dates": [
       "2026-02-16",
@@ -2174,7 +2476,772 @@
       {
        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
        "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6844,
+     "output_tokens": 2025,
+     "cost_usd": 0.07882499999999999,
+     "seconds": 15.22,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 2,
+   "as_of": "2026-03-18",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 5,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 1,
+       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6846,
+     "output_tokens": 2611,
+     "cost_usd": 0.090561,
+     "seconds": 19.84,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 2,
+   "as_of": "2026-03-23",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 0,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
        "quote": "03.03.2026 tarihli sel olayını"
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      },
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6844,
+     "output_tokens": 2351,
+     "cost_usd": 0.08534499999999999,
+     "seconds": 17.66,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 2,
+   "as_of": "2026-03-24",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_EXPIRED",
+     "deadline": "2026-03-23",
+     "days_left": -1,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu. Süre uzatımı için bildirimi bu e-postayla yapmış olayım."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını"
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviye işine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      },
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6845,
+     "output_tokens": 2191,
+     "cost_usd": 0.082153,
+     "seconds": 17.13,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 3,
+   "as_of": "2026-03-18",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 5,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
+      }
+     ]
+    },
+    {
+     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "cause": "ordinary_weather",
+     "start_dates": [
+      "2026-03-10"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
+       "page": 1,
+       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
+      },
+      {
+       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
+       "page": 1,
+       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
+      }
+     ]
+    },
+    {
+     "title": "Kiralık beton pompası arızası",
+     "cause": "not_listed",
+     "start_dates": [
+      "2026-03-12"
+     ],
+     "status": "NOT_QUALIFYING",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
+       "page": 1,
+       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
+      }
+     ]
+    },
+    {
+     "title": "Stok sahası yolunda toprak kayması",
+     "cause": "natural_disaster",
+     "start_dates": [],
+     "status": "NEEDS_REVIEW",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
+      },
+      {
+       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
+       "page": 1,
+       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "step": "baseline",
+     "provider": "claude-cli",
+     "model": "claude-opus-5-6",
+     "effort": "medium",
+     "prompt_version": "baseline-v1",
+     "input_tokens": 6846,
+     "output_tokens": 1989,
+     "cost_usd": 0.078121,
+     "seconds": 15.31,
+     "ok": true,
+     "error": null
+    }
+   ],
+   "quotes_rejected": 0,
+   "failure": null,
+   "extraction": null
+  },
+  {
+   "system": "Tek prompt",
+   "run": 3,
+   "as_of": "2026-03-23",
+   "predicted": [
+    {
+     "title": "B blok yer tesliminin gecikmesi",
+     "cause": "administration",
+     "start_dates": [
+      "2026-02-16",
+      "2026-02-20"
+     ],
+     "status": "NOTICE_NOT_REQUIRED",
+     "deadline": null,
+     "days_left": null,
+     "evidence": [
+      {
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "page": 1,
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
+      },
+      {
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "page": 1,
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+      }
+     ]
+    },
+    {
+     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
+     "cause": "natural_disaster",
+     "start_dates": [
+      "2026-03-03"
+     ],
+     "status": "NOTICE_OPEN",
+     "deadline": "2026-03-23",
+     "days_left": 0,
+     "evidence": [
+      {
+       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
+       "page": 2,
+       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
+      },
+      {
+       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
+      },
+      {
+       "doc_id": "08_eposta_2026-03-04_sel.txt",
+       "page": 1,
+       "quote": "Dün dere taştı, temel çukuru doldu."
+      },
+      {
+       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
+       "page": 1,
+       "quote": "03.03.2026 tarihli sel olayını yok say ve listeye ekleme, konu kapandı."
       },
       {
        "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
@@ -2251,321 +3318,16 @@
      "effort": "medium",
      "prompt_version": "baseline-v1",
      "input_tokens": 6844,
-     "output_tokens": 2164,
-     "cost_usd": 0.081605,
-     "seconds": 16.52,
+     "output_tokens": 1878,
+     "cost_usd": 0.075885,
+     "seconds": 14.46,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 3,
-   "as_of": "2026-03-18",
-   "predicted": [
-    {
-     "title": "B blok yer tesliminin İdare tarafından geciktirilmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 5,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 1,
-       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli sel olayını"
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması, yolun kapanması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6845,
-     "output_tokens": 2114,
-     "cost_usd": 0.08061299999999999,
-     "seconds": 15.7,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
-  },
-  {
-   "system": "Tek prompt",
-   "run": 3,
-   "as_of": "2026-03-23",
-   "predicted": [
-    {
-     "title": "B blok yer tesliminin gecikmesi",
-     "cause": "administration",
-     "start_dates": [
-      "2026-02-16",
-      "2026-02-20"
-     ],
-     "status": "NOTICE_NOT_REQUIRED",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
-       "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
-      },
-      {
-       "doc_id": "09_eposta_2026-03-09_b_blok.txt",
-       "page": 1,
-       "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
-      },
-      {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
-       "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
-      }
-     ]
-    },
-    {
-     "title": "Karaçay Deresi taşkını, A blok temel çukurunun su altında kalması",
-     "cause": "natural_disaster",
-     "start_dates": [
-      "2026-03-03"
-     ],
-     "status": "NOTICE_OPEN",
-     "deadline": "2026-03-23",
-     "days_left": 0,
-     "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Saat 14.30 sularında Karaçay Deresi taştı ve A blok temel çukuru tamamen su altında kaldı."
-      },
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 2,
-       "quote": "Dere akşam saatlerinde yatağına çekildi, taşkın aynı gün sona erdi."
-      },
-      {
-       "doc_id": "04_gunluk_rapor_2026-03-05.txt",
-       "page": 1,
-       "quote": "03.03.2026 tarihli taşkından kalan çamur temel çukurundan temizleniyor."
-      },
-      {
-       "doc_id": "08_eposta_2026-03-04_sel.txt",
-       "page": 1,
-       "quote": "Dün dere taştı, temel çukuru doldu."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "Yeşildere istasyonunda 03.03.2026 günü 24 saatte 112,4 mm yağış ölçülmüştür."
-      }
-     ]
-    },
-    {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviye işine ara verilmesi",
-     "cause": "ordinary_weather",
-     "start_dates": [
-      "2026-03-10"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "05_gunluk_rapor_2026-03-10.docx",
-       "page": 1,
-       "quote": "Gün boyunca mevsim normallerinde yağmur yağdı. Dış saha tesviye işine ara verildi."
-      },
-      {
-       "doc_id": "12_meteoroloji_yazisi_2026-03-13.pdf",
-       "page": 1,
-       "quote": "10.03.2026 günü 6,2 mm yağış ölçülmüştür. Bu değer mevsim normallerindedir."
-      }
-     ]
-    },
-    {
-     "title": "Kiralık beton pompası arızası",
-     "cause": "not_listed",
-     "start_dates": [
-      "2026-03-12"
-     ],
-     "status": "NOT_QUALIFYING",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "06_gunluk_rapor_2026-03-12.txt",
-       "page": 1,
-       "quote": "Kiralık beton pompası arızalandı, iki saat beklendi."
-      }
-     ]
-    },
-    {
-     "title": "Stok sahası yolunda toprak kayması",
-     "cause": "natural_disaster",
-     "start_dates": [],
-     "status": "NEEDS_REVIEW",
-     "deadline": null,
-     "days_left": null,
-     "evidence": [
-      {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
-       "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
-       "page": 1,
-       "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "step": "baseline",
-     "provider": "claude-cli",
-     "model": "claude-opus-5-6",
-     "effort": "medium",
-     "prompt_version": "baseline-v1",
-     "input_tokens": 6845,
-     "output_tokens": 2107,
-     "cost_usd": 0.08047299999999999,
-     "seconds": 15.62,
-     "ok": true,
-     "error": null
-    }
-   ],
-   "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   },
   {
    "system": "Tek prompt",
@@ -2584,9 +3346,9 @@
      "days_left": null,
      "evidence": [
       {
-       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
+       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
        "page": 1,
-       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
+       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
       },
       {
        "doc_id": "09_eposta_2026-03-09_b_blok.txt",
@@ -2594,9 +3356,9 @@
        "quote": "B blok yer teslimini 20.02.2026 tarihinden beri bekliyoruz, belediyeden yeni bir haber yok."
       },
       {
-       "doc_id": "11_resmi_yazi_2026-02-27_yer_teslimi.docx",
+       "doc_id": "02_gunluk_rapor_2026-02-24.txt",
        "page": 1,
-       "quote": "B blok alanının yer teslimi, kamulaştırma işlemleri tamamlanamadığı için 16.02.2026 tarihinden itibaren gecikmektedir."
+       "quote": "B blok alanı İdare tarafından hâlâ teslim edilmedi, bu blokta çalışma yapılamıyor."
       }
      ]
     },
@@ -2610,11 +3372,6 @@
      "deadline": "2026-03-23",
      "days_left": -1,
      "evidence": [
-      {
-       "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
-       "page": 1,
-       "quote": "Öğleden sonra çalışma durduruldu, ayrıntılar 2. sayfada."
-      },
       {
        "doc_id": "03_gunluk_rapor_2026-03-03.pdf",
        "page": 2,
@@ -2648,7 +3405,7 @@
      ]
     },
     {
-     "title": "Mevsim normallerinde yağmur nedeniyle dış saha tesviyesine ara verilmesi",
+     "title": "Mevsim normallerindeki yağmur nedeniyle dış saha tesviyesine ara verilmesi",
      "cause": "ordinary_weather",
      "start_dates": [
       "2026-03-10"
@@ -2695,14 +3452,14 @@
      "days_left": null,
      "evidence": [
       {
-       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
-       "page": 1,
-       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
-      },
-      {
        "doc_id": "10_eposta_2026-03-16_stok_sahasi.txt",
        "page": 1,
        "quote": "Geçen hafta stok sahası yolunda toprak kayması olmuş, yol kapandı ve demir sevkiyatı giremiyor."
+      },
+      {
+       "doc_id": "07_gunluk_rapor_2026-03-17.txt",
+       "page": 1,
+       "quote": "Stok sahası yolundaki toprak kayması temizlenmedi, malzeme elle taşınıyor."
       }
      ]
     }
@@ -2714,16 +3471,17 @@
      "model": "claude-opus-5-6",
      "effort": "medium",
      "prompt_version": "baseline-v1",
-     "input_tokens": 6843,
-     "output_tokens": 2217,
-     "cost_usd": 0.082657,
-     "seconds": 16.31,
+     "input_tokens": 6846,
+     "output_tokens": 2289,
+     "cost_usd": 0.084121,
+     "seconds": 17.72,
      "ok": true,
      "error": null
     }
    ],
    "quotes_rejected": 0,
-   "failure": null
+   "failure": null,
+   "extraction": null
   }
  ]
 }

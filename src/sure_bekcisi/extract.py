@@ -11,7 +11,7 @@ from .ingest import Document
 from .llm import LLM
 from .models import Cause, Strict
 
-PROMPT_VERSION = "extract-v1"
+PROMPT_VERSION = "extract-v2"
 
 SYSTEM = """\
 Kamu yapım işi proje belgelerini okuyup süreyi etkileyebilecek olayları çıkaran bir okuyucusun. \
@@ -42,7 +42,8 @@ Alıntılar
 
 Tarihler
 - Yalnızca belgede gün, ay ve yılıyla yazan tarihi ver. date.quote o tarihi içeren birebir metindir ve mention ile aynı belgededir.
-- Günlük rapor o gün yaşanan bir olayı anlatıyorsa olayın tarihi raporun tarihidir. date.quote olarak rapor tarihi satırını ver.
+- Günlük rapor o gün yaşanan bir olayı anlatıyorsa olayın tarihi raporun tarihidir. date.quote olarak rapor tarihi satırını ver. \
+Rapor daha önce başlamış bir olayın sürdüğünü veya sonucunu anlatıyorsa raporun tarihi olayın tarihi değildir, null bırak.
 - "Dün", "geçen hafta" gibi göreli ifadeleri tarihe çevirme, o mention için null bırak.
 - Belgenin veya e-postanın yazıldığı tarihi olay tarihi sanma.
 - Belgeler farklı tarih veriyorsa birini seçme, her mention kendi belgesindeki tarihi taşısın.

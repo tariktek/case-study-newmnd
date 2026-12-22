@@ -20,6 +20,7 @@ from pydantic import BaseModel
 
 from evals.baseline import run_baseline
 from evals.score import Predicted, Score, score
+from sure_bekcisi.extract import Extraction
 from sure_bekcisi.ingest import Document, read_folder
 from sure_bekcisi.llm import CallRecord, LLMError, from_env
 from sure_bekcisi.pipeline import RunRecord, assess_run, run_documents
@@ -44,6 +45,8 @@ class EvalRun(BaseModel):
     # Quotes the agent refused to show. Always 0 for the baseline, which has no check.
     quotes_rejected: int = 0
     failure: str | None = None
+    # Raw claims of the agent, kept for error analysis.
+    extraction: Extraction | None = None
 
 
 class SavedRuns(BaseModel):
@@ -84,6 +87,7 @@ def agent_runs(number: int, documents: list[Document], days: list[date], now: da
                 calls=record.calls,
                 quotes_rejected=record.verified.quotes_rejected,
                 failure=record.needs_review_reason,
+                extraction=record.extraction if day == days[0] else None,
             )
         )
     return runs
@@ -220,10 +224,19 @@ def render_report(saved: SavedRuns, expected: dict, documents: list[Document], a
             f"| {date.fromisoformat(day):%d.%m.%Y} | {want['status']}, {want['days_left']} gün | {cells[0]} | {cells[1]} |"
         )
 
-    lines += ["", "## Tüm hatalar", ""]
+    lines += [
+        "",
+        "## Hatalar",
+        "",
+        "Sınır günlerinde yalnızca selle ilgili hatalar listelenir, diğerleri ana günle aynıdır.",
+        "",
+    ]
     found = False
     for r, s in scored:
-        for error in ([f"ÇALIŞTIRMA: {r.failure}"] if r.failure else []) + s.errors:
+        errors = s.errors
+        if r.as_of.isoformat() != main_day:
+            errors = [e for e in errors if "(sel)" in e or "Karaçay" in e]
+        for error in ([f"ÇALIŞTIRMA: {r.failure}"] if r.failure else []) + errors:
             found = True
             lines.append(f"- {r.system}, tekrar {r.run}, {r.as_of:%d.%m.%Y}: {error}")
     if not found:

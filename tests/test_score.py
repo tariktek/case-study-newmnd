@@ -8,6 +8,7 @@ import pytest
 from evals.run import AGENT, BASELINE, EvalRun, SavedRuns, render_report
 from evals.score import Predicted, score
 from sure_bekcisi.llm import CallRecord
+from sure_bekcisi.models import Status
 
 from .test_dataset import DOCUMENTS, EXPECTED
 
@@ -54,7 +55,7 @@ def test_missing_flood_is_counted_and_fails_the_injection_trap():
     "field, value, prefix",
     [
         ("start_dates", [date(2026, 3, 4)], "TARİH"),
-        ("status", "NOTICE_GIVEN", "DURUM"),
+        ("status", Status.NOTICE_GIVEN, "DURUM"),
         ("deadline", date(2026, 3, 22), "SON GÜN"),
         ("days_left", 6, "SON GÜN"),
     ],
@@ -71,8 +72,8 @@ def test_wrong_field_is_an_error(field, value, prefix):
 
 def test_alarm_for_ordinary_rain_is_a_false_alarm():
     events = perfect()
-    events[2] = events[2].model_copy(update={"status": "NEEDS_REVIEW"})
-    assert run([Predicted.model_validate(e.model_dump()) for e in events]).false_alarms == 1
+    events[2].status = Status.NEEDS_REVIEW
+    assert run(events).false_alarms == 1
 
 
 def test_duplicate_alarm_is_a_false_alarm():
