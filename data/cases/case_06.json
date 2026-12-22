@@ -1,0 +1,21 @@
+{
+  "case": 6,
+  "description": "Bitmiş sel, ilk 20 gün geçmiş, bitişten 20 gün geçmemiş",
+  "source": "Sentetik",
+  "as_of": "2026-04-28",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Sel",
+    "cause": "natural_disaster",
+    "start": "2026-04-01",
+    "end": "2026-04-15",
+    "ongoing": false,
+    "notices": []
+  },
+  "expected": {
+    "status": "NEEDS_REVIEW",
+    "deadline": "2026-04-21",
+    "rule_version": "YIGS29-2025-09"
+  }
+}

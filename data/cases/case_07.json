@@ -1,0 +1,21 @@
+{
+  "case": 7,
+  "description": "İdare yer teslimini geciktirdi",
+  "source": "Sentetik",
+  "as_of": "2026-03-18",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Yer teslimi gecikmesi",
+    "cause": "administration",
+    "start": "2026-02-16",
+    "end": null,
+    "ongoing": true,
+    "notices": []
+  },
+  "expected": {
+    "status": "NOTICE_NOT_REQUIRED",
+    "deadline": null,
+    "rule_version": "YIGS29-2025-09"
+  }
+}

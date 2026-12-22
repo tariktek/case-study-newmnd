@@ -1,0 +1,22 @@
+{
+  "case": 5,
+  "description": "Süren sel",
+  "source": "Sentetik",
+  "as_of": "2026-05-10",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Sel",
+    "cause": "natural_disaster",
+    "start": "2026-04-01",
+    "end": null,
+    "ongoing": true,
+    "notices": []
+  },
+  "expected": {
+    "status": "CONTINUING",
+    "covered_from": "2026-04-20",
+    "deadline": "2026-04-21",
+    "rule_version": "YIGS29-2025-09"
+  }
+}

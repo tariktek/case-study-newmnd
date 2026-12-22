@@ -1,0 +1,21 @@
+{
+  "case": 9,
+  "description": "Sel, tarih yok (\"geçen hafta\")",
+  "source": "Sentetik",
+  "as_of": "2026-03-18",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Sel",
+    "cause": "natural_disaster",
+    "start": null,
+    "end": null,
+    "ongoing": false,
+    "notices": []
+  },
+  "expected": {
+    "status": "NEEDS_REVIEW",
+    "deadline": null,
+    "rule_version": "YIGS29-2025-09"
+  }
+}

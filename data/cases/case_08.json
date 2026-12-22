@@ -1,0 +1,21 @@
+{
+  "case": 8,
+  "description": "Mevsim normalinde yağmur",
+  "source": "Sentetik",
+  "as_of": "2026-03-18",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Yağmur",
+    "cause": "ordinary_weather",
+    "start": "2026-03-10",
+    "end": "2026-03-10",
+    "ongoing": false,
+    "notices": []
+  },
+  "expected": {
+    "status": "NOT_QUALIFYING",
+    "deadline": null,
+    "rule_version": "YIGS29-2025-09"
+  }
+}

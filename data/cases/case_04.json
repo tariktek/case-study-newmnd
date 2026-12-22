@@ -1,0 +1,25 @@
+{
+  "case": 4,
+  "description": "Kar yağışı, YFK 2021/137",
+  "source": "YFK görüşü 2021/137, s. 3 (Kurul'un tespit ettiği tarihler). İhale tarihi görüşte gizlenmiştir, tender_date temsilîdir.",
+  "as_of": "2021-04-26",
+  "tender_date": "2020-06-01",
+  "event": {
+    "id": "E1",
+    "title": "Aşırı kar yağışı",
+    "cause": "natural_disaster",
+    "start": "2021-01-17",
+    "end": "2021-02-19",
+    "ongoing": false,
+    "notices": [
+      {
+        "date": "2021-04-26"
+      }
+    ]
+  },
+  "expected": {
+    "status": "NOTICE_EXPIRED",
+    "deadline": "2021-02-06",
+    "rule_version": "YIGS29-pre-2025-09"
+  }
+}

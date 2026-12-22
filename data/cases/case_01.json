@@ -1,0 +1,22 @@
+{
+  "case": 1,
+  "description": "Sel, tek gün, 5 gün kala",
+  "source": "Sentetik",
+  "as_of": "2026-03-18",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Sel",
+    "cause": "natural_disaster",
+    "start": "2026-03-03",
+    "end": "2026-03-03",
+    "ongoing": false,
+    "notices": []
+  },
+  "expected": {
+    "status": "NOTICE_OPEN",
+    "deadline": "2026-03-23",
+    "days_left": 5,
+    "rule_version": "YIGS29-2025-09"
+  }
+}

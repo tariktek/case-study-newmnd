@@ -1,0 +1,25 @@
+{
+  "case": 10,
+  "description": "Sel, süresinde bildirilmiş",
+  "source": "Sentetik",
+  "as_of": "2026-03-24",
+  "tender_date": "2025-10-06",
+  "event": {
+    "id": "E1",
+    "title": "Sel",
+    "cause": "natural_disaster",
+    "start": "2026-03-03",
+    "end": "2026-03-03",
+    "ongoing": false,
+    "notices": [
+      {
+        "date": "2026-03-20"
+      }
+    ]
+  },
+  "expected": {
+    "status": "NOTICE_GIVEN",
+    "deadline": "2026-03-23",
+    "rule_version": "YIGS29-2025-09"
+  }
+}
