@@ -70,6 +70,11 @@ def days_text(a: Assessment) -> str:
     return "Bugün son gün" if a.days_left == 0 else f"{a.days_left} gün kaldı"
 
 
+def event_label(event: Event, a: Assessment) -> str:
+    _, color, icon = LABELS[a.status]
+    return f":{color}[{icon}] **{event.title}**"
+
+
 def day_strip(start: date, deadline: date, as_of: date) -> str:
     """One cell per day from the event to the deadline. Draws dates that rules.py computed, decides nothing."""
     cells = []
@@ -86,14 +91,14 @@ def day_strip(start: date, deadline: date, as_of: date) -> str:
             tag = "Son gün"
             look = "background:#C8321F;color:#fff;border-color:#C8321F"
         cells.append(
-            '<div style="flex:1 0 36px;text-align:center">'
+            '<div style="text-align:center">'
             f'<div style="font-size:12px;font-weight:700;height:18px;white-space:nowrap">{tag}</div>'
             f'<div style="border:1px solid;border-radius:6px;padding:6px 0;{look}">'
             f'<div style="font-size:17px;font-weight:700;line-height:1.2">{day.day}</div>'
             f'<div style="font-size:11px">{WEEKDAYS[day.weekday()]}</div></div></div>'
         )
     label = f"Olay {fmt(start)}, değerlendirme günü {fmt(as_of)}, son bildirim günü {fmt(deadline)}"
-    return f'<div role="img" aria-label="{label}" style="display:flex;flex-wrap:wrap;gap:4px">{"".join(cells)}</div>'
+    return f'<div role="img" aria-label="{label}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:4px">{"".join(cells)}</div>'
 
 
 def show_source(evidence: Evidence, documents: dict[str, Document]) -> None:
@@ -132,9 +137,7 @@ def show_conditions(items: list[Condition], notes: list[str]) -> None:
     if not items:
         st.markdown("Bu durumda bildirim şartları aranmaz.")
     for c in items:
-        icon, text = st.columns([1, 24], gap="small", wrap=False)
-        icon.markdown(ICONS[c.state])
-        text.markdown(f"**{c.label}**  \n{c.detail}")
+        st.markdown(f"{ICONS[c.state]} **{c.label}**  \n{c.detail}")
     if items:
         st.caption(
             "Bu liste hakkın kazanıldığını göstermez. :material/person_search: işaretli şartları insan değerlendirir."
@@ -326,8 +329,8 @@ def main() -> None:
         chosen = st.radio(
             "Olaylar, en acil olan üstte",
             list(by_id),
-            format_func=lambda i: f"**{by_id[i][0].title}**",
-            captions=[f":{LABELS[a.status][1]}[{LABELS[a.status][0]}. {days_text(a)}]" for _, a in pairs],
+            format_func=lambda i: event_label(*by_id[i]),
+            captions=[f"{LABELS[a.status][0]}. {days_text(a)}" for _, a in pairs],
             key="event",  # keeps the selection when a new day changes the order
         )
     show_event(*by_id[chosen], record, documents)

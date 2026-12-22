@@ -25,7 +25,7 @@ paddingBottom = "3rem"
 [theme.sidebar]
 backgroundColor = "#10273F"
 secondaryBackgroundColor = "#1C3B5A"
-textColor = "#F1F6FB"
+textColor = "#FFFFFF"
 borderColor = "#35557A"
 primaryColor = "#4C9BE0"
 linkColor = "#9CCBF5"
