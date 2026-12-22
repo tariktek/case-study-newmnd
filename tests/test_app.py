@@ -38,13 +38,13 @@ def test_changing_the_day_updates_the_deadline_without_a_model(app):
     app.date_input[0].set_value(date(2026, 3, 24)).run()
     assert not app.exception
     assert not app.error
-    assert any("1 gün geçti" in m.value for m in app.markdown)
+    assert app.metric[0].value == "1 gün geçti"
 
 
 def test_every_event_opens(app):
     app.run()
     for event_id in [e.id for e in recorded().verified.events]:
-        app.radio[0].set_value(event_id).run()
+        app.radio(key="event").set_value(event_id).run()
         assert not app.exception
 
 

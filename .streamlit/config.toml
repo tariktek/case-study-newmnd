@@ -1,6 +1,43 @@
+# Colours and fonts live here, not in CSS. The light look is fixed because the day strip uses the same palette.
 [theme]
 base = "light"
-primaryColor = "#1f5f8b"
+font = "'Archivo':https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap"
+baseFontSize = 15
+headingFontSizes = ["30px", "25px", "18px", "16px", "15px", "14px"]
+headingFontWeights = [750, 700, 650, 650, 600, 600]
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 700
+primaryColor = "#1B5E9B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F8"
+textColor = "#14263A"
+borderColor = "#D3DDE7"
+redColor = "#C8321F"
+orangeColor = "#B45F06"
+greenColor = "#23794A"
+blueColor = "#1B5E9B"
+grayColor = "#5B6B7C"
+baseRadius = "0.6rem"
+showSidebarBorder = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+backgroundColor = "#10273F"
+secondaryBackgroundColor = "#1C3B5A"
+textColor = "#F1F6FB"
+borderColor = "#35557A"
+primaryColor = "#4C9BE0"
+linkColor = "#9CCBF5"
+redColor = "#FF8A75"
+orangeColor = "#FFB95C"
+greenColor = "#7BD6A0"
+blueColor = "#8CC4F5"
+grayColor = "#B4C4D4"
+paddingTop = "0.5rem"
+
+[client]
+toolbarMode = "viewer"
 
 [browser]
 gatherUsageStats = false
