@@ -19,7 +19,7 @@ uv sync
 uv run streamlit run app.py
 ```
 
-API anahtarı gerekmez. Ekran, gerçek bir model çalıştırmasının kaydını gösterir (`data/recorded/run.json`). Soldan değerlendirme gününü değiştirin: 23.03.2026 son gündür, 24.03.2026'da süre dolar.
+API anahtarı gerekmez. Ekran, gerçek bir model çalıştırmasının kaydını gösterir (`data/recorded/run.json`). Ekran üç adımdır: sorun, bulgu, yazı. Diğer olaylar, şartlar ve iz kaydı "Ayrıntılar" bölümündedir. Orada günü değiştirin: 23.03.2026 son gündür, 24.03.2026'da süre dolar.
 
 ## Nasıl çalışır?
 

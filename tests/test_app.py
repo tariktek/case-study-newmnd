@@ -25,31 +25,65 @@ def press(app, label):
     return app.run()
 
 
-def test_first_screen_points_to_the_unreported_flood(app):
+def details(app):
+    app.session_state["view"] = "details"
+    return app.run()
+
+
+def test_story_leads_from_the_problem_to_the_flood_and_its_letter(app):
     app.run()
     assert not app.exception
-    assert "Bildirilmemiş olay" in app.error[0].value
-    assert "23.03.2026" in app.error[0].value and "5 gün kaldı" in app.error[0].value
+    assert "20 gün" in app.title[0].value and "23.03.2026" not in str([m.value for m in app.markdown])
+    press(app, "Belgeleri tara")
+    assert not app.exception
+    assert "5 gün kaldı" in app.get("html")[0].proto.body
+    assert any("23.03.2026" in m.value for m in app.markdown)
+    press(app, "Yazıyı hazırla")
+    assert not app.exception
     assert "03.03.2026" in app.text_area[0].value
 
 
-def test_changing_the_day_updates_the_deadline_without_a_model(app):
+def test_every_document_can_be_read_before_the_scan(app):
     app.run()
+    for name in recorded().documents:
+        app.pills(key="read").set_value(name).run()
+        assert not app.exception and app.get("html")
+
+
+def test_story_says_so_when_nothing_is_urgent(app):
+    details(app)
+    app.date_input[0].set_value(date(2026, 3, 24)).run()
+    press(app, "Hikâyeye dön")
+    assert not app.exception
+    assert "acil bir olay yok" in app.title[0].value
+    assert not [b for b in app.button if b.label == "Yazıyı hazırla"]
+
+
+def test_edits_survive_moving_between_views(app):
+    app.session_state["view"] = "letter"
+    app.run()
+    app.text_area[0].set_value("Elle yazdım").run()
+    press(app, "Bulguya dön")
+    press(app, "Yazıyı hazırla")
+    assert app.text_area[0].value == "Elle yazdım"
+
+
+def test_changing_the_day_updates_the_deadline_without_a_model(app):
+    details(app)
     app.date_input[0].set_value(date(2026, 3, 24)).run()
     assert not app.exception
-    assert not app.error
     assert app.metric[0].value == "1 gün geçti"
 
 
 def test_every_event_opens(app):
-    app.run()
+    details(app)
     for event_id in [e.id for e in recorded().verified.events]:
         app.radio(key="event").set_value(event_id).run()
         assert not app.exception
 
 
 def test_approval_needs_a_name_and_saves_the_edited_text(app, tmp_path):
-    app.run()
+    details(app)
     assert next(b for b in app.button if b.label == "Onayla").disabled
     app.text_area[0].set_value("Düzenlenmiş taslak")
     app.text_input[0].set_value("Sözleşme yöneticisi").run()
@@ -60,7 +94,7 @@ def test_approval_needs_a_name_and_saves_the_edited_text(app, tmp_path):
 
 def test_public_demo_writes_nothing_to_disk(app, tmp_path, monkeypatch):
     monkeypatch.setenv("PUBLIC_DEMO", "true")
-    app.run()
+    details(app)
     app.text_input[0].set_value("Ziyaretçi").run()
     press(app, "Reddet")
     assert list(tmp_path.iterdir()) == []
@@ -68,12 +102,12 @@ def test_public_demo_writes_nothing_to_disk(app, tmp_path, monkeypatch):
 
 
 def test_live_run_is_hidden_by_default_and_stops_at_the_cap(app, tmp_path, monkeypatch):
-    app.run()
+    details(app)
     assert not [b for b in app.button if "yeniden" in b.label]
     monkeypatch.setenv("ALLOW_LIVE_RUN", "true")
     monkeypatch.setenv("MAX_LIVE_USD", "0.10")
     record_spend(tmp_path / "spend.jsonl", 0.10, recorded().created_at)
-    app.run()
+    details(app)
     assert next(b for b in app.button if "yeniden" in b.label).disabled
 
 
@@ -97,17 +131,17 @@ def test_rejected_claims_are_shown_even_when_no_event_survives(app):
             m.quote += " uydurma"
     record.verified = verify(broken, read_folder(ROOT / "data" / "project")[0])
     app.session_state["record"] = record
-    app.run()
+    details(app)
     assert not app.exception
     assert "elle kontrol edin" in app.error[0].value
     assert not any("olay bulunamadı" in i.value for i in app.info)
 
 
 def test_a_new_run_replaces_the_old_draft(app):
-    app.run()
+    details(app)
     app.text_area[0].set_value("Eski taslak").run()
     record = recorded()
     record.created_at = record.created_at.replace(year=2027)
     app.session_state["record"] = record
-    app.run()
+    details(app)
     assert "Eski taslak" not in app.text_area[0].value
